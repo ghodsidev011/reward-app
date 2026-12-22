@@ -234,7 +234,7 @@ update public.app_config set min_version = '' where id = 1;
 
 ## امضای APK
 
-کیف کلید ریلیز و رمز آن در مخزن خصوصی، پوشه `android/signing/` نگهداری می‌شود. جزئیات در `android/signing/README.md` آمده است. این پوشه را در مخزن عمومی قرار ندهید و از آن نسخه پشتیبان امن بگیرید.
+کیف کلید ریلیز و رمز آن فقط در GitHub Secrets نگهداری می‌شود (`ANDROID_KEYSTORE_BASE64` و `ANDROID_KEY_PROPERTIES_BASE64`) و در زمان بیلد توسط ورک‌فلو به‌صورت موقت در `android/signing/` بازسازی می‌شود. هیچ فایل کلید یا رمزی در مخزن نیست.
 
 ## انتشار
 
