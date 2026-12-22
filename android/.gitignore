@@ -1,0 +1,16 @@
+/.gradle
+/.kotlin
+/captures/
+/gradlew
+/gradlew.bat
+/gradle/wrapper/gradle-wrapper.jar
+/local.properties
+GeneratedPluginRegistrant.java
+.cxx/
+
+# Never commit signing keys or passwords.
+key.properties
+**/*.keystore
+**/*.jks
+**/*.p12
+signing/

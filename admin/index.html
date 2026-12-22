@@ -1,0 +1,1600 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>پنل مدیریت اپ پاداش</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E  %3Cdefs%3E    %3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E      %3Cstop offset='0' stop-color='%2318a884'/%3E      %3Cstop offset='1' stop-color='%230a6250'/%3E    %3C/linearGradient%3E    %3ClinearGradient id='coin' x1='0' y1='0' x2='1' y2='1'%3E      %3Cstop offset='0' stop-color='%23fff0bd'/%3E      %3Cstop offset='.5' stop-color='%23ffd266'/%3E      %3Cstop offset='1' stop-color='%23eaa02e'/%3E    %3C/linearGradient%3E  %3C/defs%3E  %3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E  %3Cpath d='M0 46c14 9 44 9 64-4v6c0 9-7 16-16 16H16C7 64 0 57 0 48z' fill='%23000' opacity='.14'/%3E  %3Ccircle cx='32' cy='32' r='19' fill='%23063f35' opacity='.35'/%3E  %3Ccircle cx='32' cy='30.5' r='17' fill='url(%23coin)'/%3E  %3Ccircle cx='32' cy='30.5' r='13.4' fill='none' stroke='%23b5721b' stroke-width='1.8' opacity='.5'/%3E  %3Cpath d='M24.2 31.4l5.1 5.2 10.6-11.4' fill='none' stroke='%230d5d4b' stroke-width='4.6' stroke-linecap='round' stroke-linejoin='round'/%3E  %3Cpath d='M49.8 12.2l1.5 3.3 3.3 1.5-3.3 1.5-1.5 3.3-1.5-3.3-3.3-1.5 3.3-1.5z' fill='%23ffe6a0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<style>
+  :root { --bg:#f1f2f6; --card:#fff; --ink:#111827; --muted:#6b7280; --line:#e5e7eb; --brand:#4f46e5; --brand2:#7c3aed; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body { margin:0; padding:0; }
+  body { font-family:Vazirmatn, Tahoma, sans-serif; background:var(--bg); color:var(--ink); font-size:14px; line-height:1.7; min-height:100vh; }
+  button { font-family:inherit; cursor:pointer; }
+  input, select, textarea { font-family:inherit; }
+  #login { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px 16px; background:linear-gradient(160deg,#eef0ff 0%,#f7f7fb 50%,#eef7f4 100%); }
+  #login[hidden] { display:none; }
+  .login-card { width:100%; max-width:380px; background:var(--card); border-radius:24px; padding:28px 22px 24px; box-shadow:0 20px 50px -20px rgba(31,41,99,.25); display:flex; flex-direction:column; gap:14px; }
+  .logo { width:60px; height:60px; margin:0 auto 8px; display:flex; align-items:center; justify-content:center; }
+  .login-card h1 { font-size:19px; margin:0; text-align:center; }
+  .login-card p.sub { margin:-8px 0 6px; text-align:center; color:var(--muted); font-size:12.5px; }
+  .field { display:flex; flex-direction:column; gap:6px; }
+  .field label { font-size:12.5px; color:#374151; font-weight:500; }
+  input, select, textarea { width:100%; padding:12px 14px; border:1px solid var(--line); border-radius:12px; font-size:14px; background:#fafafa; transition:border-color .15s, background .15s, box-shadow .15s; outline:none; }
+  input:focus, select:focus, textarea:focus { border-color:var(--brand); background:#fff; box-shadow:0 0 0 3px rgba(79,70,229,.12); }
+  textarea { min-height:76px; resize:vertical; }
+  .btn { border:0; border-radius:12px; padding:12px 16px; font-size:14px; font-weight:600; display:inline-flex; align-items:center; justify-content:center; gap:6px; transition:transform .08s; text-decoration:none; }
+  .btn:active { transform:scale(.98); }
+  .btn.primary { background:linear-gradient(135deg,var(--brand),var(--brand2)); color:#fff; box-shadow:0 8px 18px -8px rgba(79,70,229,.6); }
+  .btn.g { background:#dcfce7; color:#166534; }
+  .btn.r { background:#fee2e2; color:#991b1b; }
+  .btn.y { background:#fef3c7; color:#92400e; }
+  .btn.b { background:#e0e7ff; color:#3730a3; }
+  .btn.s { background:#f3f4f6; color:#374151; }
+  .btn.sm { padding:8px 12px; font-size:12.5px; border-radius:10px; font-weight:500; }
+  .msg { color:#b91c1c; margin:0; min-height:20px; font-size:12.5px; text-align:center; }
+  #app[hidden] { display:none; }
+  header { background:linear-gradient(140deg,#1e1b4b,#312e81 60%,#4338ca); color:#fff; padding:16px 18px 18px; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  header .brand { display:flex; align-items:center; gap:10px; }
+  header .brand .mark { width:38px; height:38px; display:flex; align-items:center; justify-content:center; }
+  header h1 { font-size:15.5px; margin:0; line-height:1.4; }
+  header .sub { font-size:11.5px; opacity:.75; }
+  header button { background:rgba(255,255,255,.14); color:#fff; border:0; padding:8px 14px; border-radius:10px; font-size:12.5px; }
+  .tabs-wrap { position:sticky; top:0; z-index:5; background:rgba(241,242,246,.92); backdrop-filter:blur(10px); padding:10px 14px; border-bottom:1px solid var(--line); }
+  .tabs { display:flex; gap:4px; background:#e7e9f0; padding:4px; border-radius:14px; max-width:720px; margin:0 auto; }
+  .tabs button { flex:1; border:0; background:transparent; padding:9px 6px; border-radius:10px; font-size:13px; font-weight:500; color:#4b5563; white-space:nowrap; }
+  .tabs button.on { background:#fff; color:var(--brand); font-weight:700; box-shadow:0 2px 6px rgba(17,24,39,.08); }
+  main { padding:14px 14px 40px; max-width:720px; margin:0 auto; }
+  .card { background:var(--card); border-radius:18px; padding:16px; margin-bottom:12px; box-shadow:0 6px 18px -12px rgba(17,24,39,.18); border:1px solid rgba(229,231,235,.8); display:flex; flex-direction:column; gap:10px; }
+  .card .title-row { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+  .card .svc { font-size:15.5px; font-weight:800; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .pill { padding:3px 11px; border-radius:999px; font-size:11.5px; font-weight:700; display:inline-flex; align-items:center; white-space:nowrap; }
+  .muted { color:var(--muted); font-size:12px; }
+  .mono { font-family:ui-monospace, monospace; direction:ltr; unicode-bidi:embed; font-size:12.5px; }
+  .reward { font-size:16px; font-weight:800; color:#111827; }
+  .reward small { font-size:11.5px; font-weight:400; color:var(--muted); }
+  .divider { height:1px; background:var(--line); margin:2px 0; }
+  .actions { display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; }
+  .actions .btn { padding:9px 4px; font-size:12px; border-radius:10px; font-weight:600; }
+  .empty { text-align:center; color:var(--muted); padding:40px 12px; font-size:13px; background:#fff; border-radius:18px; border:1px dashed #d1d5db; }
+  .empty .big { font-size:26px; display:block; margin-bottom:6px; opacity:.6; }
+  .loading { text-align:center; color:var(--muted); padding:34px 0; font-size:13px; }
+  .spinner { width:22px; height:22px; margin:0 auto 8px; border:3px solid #e5e7eb; border-top-color:var(--brand); border-radius:50%; animation:spin .8s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .card.section-title { background:transparent; border:0; box-shadow:none; padding:6px 2px 0; margin-bottom:4px; }
+  .card.section-title h2 { font-size:14px; margin:0; color:#374151; }
+  .toast { position:fixed; bottom:18px; left:50%; transform:translateX(-50%); background:#111827; color:#fff; padding:11px 18px; border-radius:12px; font-size:13px; display:none; z-index:200; max-width:90vw; box-shadow:0 10px 25px -8px rgba(0,0,0,.4); }
+  .toast.show { display:block; }
+
+  /* ابزار جستجو و فیلتر */
+  .toolbar { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+  .toolbar input { flex:2 1 190px; width:auto; padding:10px 12px; background:#fff; }
+  .toolbar select { flex:1 1 140px; width:auto; padding:10px 12px; background:#fff; }
+  .toolbar .btn { flex:0 0 auto; }
+  .note { background:#fef3c7; color:#92400e; border-radius:12px; padding:9px 12px; font-size:12px; margin-bottom:10px; }
+  .note.err { background:#fee2e2; color:#991b1b; }
+
+  /* بلوک اطلاعات کاربر و درخواست */
+  .sec { border:1px solid var(--line); border-radius:14px; padding:10px 12px; background:#fafbff; display:flex; flex-direction:column; gap:6px; }
+  .sec > h3 { margin:0; font-size:12.5px; font-weight:800; color:#374151; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+  .sec .who { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; font-size:13px; }
+  .sec .who b { font-weight:800; }
+  .kv { display:grid; grid-template-columns:max-content minmax(0, 1fr); gap:4px 10px; font-size:12.5px; line-height:1.75; }
+  .kv .k { color:var(--muted); white-space:nowrap; }
+  .kv .v { min-width:0; word-break:break-word; }
+  .sec details { border-top:1px dashed var(--line); padding-top:6px; }
+  .sec details:first-of-type { border-top:0; padding-top:0; }
+  .sec summary { cursor:pointer; font-size:12px; font-weight:700; color:#4b5563; margin-bottom:5px; }
+  .rawkey { color:#9ca3af; font-size:10.5px; margin-inline-start:4px; direction:ltr; unicode-bidi:embed; }
+
+  /* مدارک */
+  .thumb-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(104px, 1fr)); gap:8px; }
+  .doc-item { display:flex; flex-direction:column; gap:4px; min-width:0; }
+  .thumb { display:block; width:100%; aspect-ratio:1 / 1; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#eef0f4; padding:0; position:relative; }
+  .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+  .thumb-err { display:flex; align-items:center; justify-content:center; color:var(--brand); font-size:12px; font-weight:600; background:#eef0ff; padding:6px; text-align:center; }
+  .doc-cap { display:flex; align-items:center; justify-content:space-between; gap:4px; font-size:10.5px; color:var(--muted); flex-wrap:wrap; }
+  .linkbtn { border:0; background:none; color:var(--brand); font-size:11px; font-weight:700; padding:0 2px; }
+  .doc-file { grid-column:1 / -1; border:1px solid var(--line); border-radius:12px; padding:8px 10px; background:#fff; display:flex; flex-direction:column; gap:6px; }
+
+  /* لایت‌باکس */
+  .lightbox { position:fixed; inset:0; z-index:150; background:rgba(17,24,39,.92); display:flex; align-items:center; justify-content:center; padding:14px; }
+  .lightbox[hidden] { display:none; }
+  .lb-inner { width:100%; max-width:900px; display:flex; flex-direction:column; gap:10px; max-height:100%; }
+  .lb-head { display:flex; align-items:center; justify-content:space-between; gap:10px; color:#fff; font-size:12.5px; }
+  .lb-title { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .lb-x { background:rgba(255,255,255,.16); color:#fff; border:0; width:34px; height:34px; border-radius:10px; font-size:15px; flex:0 0 auto; }
+  .lb-body { flex:1 1 auto; min-height:0; display:flex; align-items:center; justify-content:center; overflow:auto; padding:2px; }
+  .lb-body img { max-width:100%; max-height:72vh; object-fit:contain; border-radius:12px; background:#000; display:block; cursor:zoom-in; }
+  .lb-body img.zoomed { cursor:zoom-out; }
+  .lb-file { color:#fff; background:rgba(255,255,255,.1); padding:24px 18px; border-radius:14px; text-align:center; font-size:14px; display:flex; flex-direction:column; gap:10px; align-items:center; }
+  .lb-file a { color:#fff; font-weight:700; text-decoration:underline; }
+  .lb-actions { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; align-items:center; }
+  .lb-actions .btn[hidden] { display:none; }
+  .lb-zoom { color:#fff; background:rgba(255,255,255,.16); border:0; min-width:34px; height:34px; border-radius:10px; font-size:17px; font-weight:700; }
+  .lb-zoom-label { color:#fff; font-size:12px; min-width:46px; text-align:center; direction:ltr; }
+
+  /* پنل سرویس‌ها و کمپین‌ها */
+  .foot { text-align:center; color:var(--muted); font-size:12px; padding:20px 12px 28px; }
+  .foot a { color:var(--brand); font-weight:700; text-decoration:none; direction:ltr; display:inline-block; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  @media (max-width:640px) { .grid2 { grid-template-columns:1fr; } }
+  .svc-actions, .camp-actions { display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-top:8px; }
+  .camp-box { border:1px solid var(--line); border-radius:14px; padding:10px 12px; background:#fafbfc; margin-top:10px; }
+  .camp-box.inactive, .svc-card.inactive { opacity:.68; }
+  .cap-pill { display:inline-flex; align-items:center; gap:4px; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; }
+  .cap-ok { background:#dcfce7; color:#166534; }
+  .cap-full { background:#fee2e2; color:#991b1b; }
+  .cap-unl { background:#eef2ff; color:#3730a3; }
+  .edit-box { margin-top:10px; border:1px dashed var(--brand); border-radius:12px; padding:10px 12px; background:#f7fdfb; }
+  .edit-box h3 { margin:0 0 8px; font-size:13px; color:var(--brand); }
+  .check-row { display:flex; align-items:center; gap:8px; font-size:12.5px; margin:6px 0; }
+  .check-row input { width:16px; height:16px; }
+
+  /* برداشت‌ها */
+  .cardout { min-height:0; }
+  .cardout .btn { font-size:12.5px; letter-spacing:.5px; direction:ltr; }
+  .payout-user { display:flex; flex-wrap:wrap; gap:4px 12px; align-items:center; font-size:12.5px; }
+</style>
+</head>
+<body>
+
+<div id="login">
+  <div class="login-card">
+    <div class="logo"><svg width="60" height="60" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">  <defs>    <linearGradient id="ga" x1="0" y1="0" x2="1" y2="1">      <stop offset="0" stop-color="#18a884"/>      <stop offset="1" stop-color="#0a6250"/>    </linearGradient>    <linearGradient id="coina" x1="0" y1="0" x2="1" y2="1">      <stop offset="0" stop-color="#fff0bd"/>      <stop offset=".5" stop-color="#ffd266"/>      <stop offset="1" stop-color="#eaa02e"/>    </linearGradient>  </defs>  <rect width="64" height="64" rx="16" fill="url(#ga)"/>  <path d="M0 46c14 9 44 9 64-4v6c0 9-7 16-16 16H16C7 64 0 57 0 48z" fill="#000" opacity=".14"/>  <circle cx="32" cy="32" r="19" fill="#063f35" opacity=".35"/>  <circle cx="32" cy="30.5" r="17" fill="url(#coina)"/>  <circle cx="32" cy="30.5" r="13.4" fill="none" stroke="#b5721b" stroke-width="1.8" opacity=".5"/>  <path d="M24.2 31.4l5.1 5.2 10.6-11.4" fill="none" stroke="#0d5d4b" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>  <path d="M49.8 12.2l1.5 3.3 3.3 1.5-3.3 1.5-1.5 3.3-1.5-3.3-3.3-1.5 3.3-1.5z" fill="#ffe6a0"/></svg></div>
+    <h1>پنل مدیریت</h1>
+    <p class="sub">اپ پاداش</p>
+    <div class="field">
+      <label for="email">ایمیل مدیر</label>
+      <input id="email" type="email" placeholder="name@example.com" autocomplete="username" dir="ltr">
+    </div>
+    <div class="field">
+      <label for="pass">رمز عبور</label>
+      <input id="pass" type="password" placeholder="••••••••" autocomplete="current-password">
+    </div>
+    <button id="loginBtn" class="btn primary">ورود به پنل</button>
+    <p id="loginMsg" class="msg"></p>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <header>
+    <div class="brand">
+      <div class="mark"><svg width="38" height="38" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">  <defs>    <linearGradient id="gb" x1="0" y1="0" x2="1" y2="1">      <stop offset="0" stop-color="#18a884"/>      <stop offset="1" stop-color="#0a6250"/>    </linearGradient>    <linearGradient id="coinb" x1="0" y1="0" x2="1" y2="1">      <stop offset="0" stop-color="#fff0bd"/>      <stop offset=".5" stop-color="#ffd266"/>      <stop offset="1" stop-color="#eaa02e"/>    </linearGradient>  </defs>  <rect width="64" height="64" rx="16" fill="url(#gb)"/>  <path d="M0 46c14 9 44 9 64-4v6c0 9-7 16-16 16H16C7 64 0 57 0 48z" fill="#000" opacity=".14"/>  <circle cx="32" cy="32" r="19" fill="#063f35" opacity=".35"/>  <circle cx="32" cy="30.5" r="17" fill="url(#coinb)"/>  <circle cx="32" cy="30.5" r="13.4" fill="none" stroke="#b5721b" stroke-width="1.8" opacity=".5"/>  <path d="M24.2 31.4l5.1 5.2 10.6-11.4" fill="none" stroke="#0d5d4b" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>  <path d="M49.8 12.2l1.5 3.3 3.3 1.5-3.3 1.5-1.5 3.3-1.5-3.3-3.3-1.5 3.3-1.5z" fill="#ffe6a0"/></svg></div>
+      <div>
+        <h1>پنل مدیریت اپ پاداش</h1>
+        <div class="sub">کنترل درخواست‌ها و پرداخت‌ها</div>
+      </div>
+    </div>
+    <button id="logoutBtn">خروج</button>
+  </header>
+  <div class="tabs-wrap">
+    <div class="tabs">
+      <button data-tab="apps" class="on">درخواست‌ها</button>
+      <button data-tab="payouts">برداشت‌ها</button>
+      <button data-tab="users">کاربران</button>
+      <button data-tab="services">سرویس‌ها</button>
+    </div>
+  </div>
+  <main>
+    <section id="tab-apps">
+      <div class="toolbar">
+        <input id="appSearch" type="search" placeholder="جستجو: نام، موبایل، کد پیگیری، کد معرف…" autocomplete="off">
+        <select id="appStatusFilter" aria-label="فیلتر وضعیت درخواست"></select>
+      </div>
+      <div id="appsBody"></div>
+    </section>
+    <section id="tab-payouts" hidden>
+      <div id="payoutsBody"></div>
+    </section>
+    <section id="tab-users" hidden>
+      <div class="toolbar">
+        <input id="userSearch" type="search" placeholder="جستجو با نام کاربری یا شماره موبایل…" autocomplete="off">
+        <button id="userSearchBtn" class="btn primary sm" type="button">جستجو</button>
+      </div>
+      <div id="usersBody"></div>
+    </section>
+    <section id="tab-services" hidden></section>
+  </main>
+  <footer class="foot">پشتیبانی جایزک: <a id="supportEmail" href="mailto:rooyaa.studio@gmail.com" dir="ltr">rooyaa.studio@gmail.com</a></footer>
+</div>
+
+<div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true">
+  <div class="lb-inner">
+    <div class="lb-head">
+      <span id="lbTitle" class="lb-title"></span>
+      <button id="lbClose" class="lb-x" type="button" aria-label="بستن">✕</button>
+    </div>
+    <div id="lbBody" class="lb-body"></div>
+    <div class="lb-actions">
+      <button id="lbZoomOut" class="lb-zoom" type="button" title="کوچک‌نمایی" aria-label="کوچک‌نمایی">−</button>
+      <button id="lbZoomReset" class="lb-zoom" type="button" title="اندازه واقعی" aria-label="اندازه واقعی">۱×</button>
+      <span id="lbZoomLabel" class="lb-zoom-label">۱۰۰٪</span>
+      <button id="lbZoomIn" class="lb-zoom" type="button" title="بزرگ‌نمایی" aria-label="بزرگ‌نمایی">+</button>
+      <a id="lbOpen" class="btn primary" target="_blank" rel="noopener">باز کردن در تب جدید</a>
+      <button id="lbDl" class="btn g" type="button">دانلود</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
+<script type="module">
+const { createClient } = window.supabase;
+
+const SUPABASE_URL = 'https://yusqzyavmteuzrnqmbhl.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_rxW4jUI9yHckZE25sDP9qg_YmrQDNDs';
+const DOC_BUCKET = 'user-documents';
+const SIGN_TTL = 900;
+
+const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const $ = (id) => document.getElementById(id);
+
+const STATUS = {
+  submitted: ['ثبت‌شده', '#eef2ff', '#3730a3'],
+  under_review: ['در حال بررسی', '#dbeafe', '#1e40af'],
+  needs_correction: ['نیاز به اصلاح', '#fef3c7', '#92400e'],
+  approved: ['تایید شده', '#dcfce7', '#166534'],
+  rejected: ['رد شده', '#fee2e2', '#991b1b'],
+  ready_for_payment: ['آماده پرداخت', '#ede9fe', '#5b21b6'],
+  paid: ['پرداخت‌شده', '#d1fae5', '#065f46'],
+  cancelled: ['لغو شده', '#f3f4f6', '#6b7280']
+};
+const PAYOUT_STATUS = {
+  pending: ['در انتظار', '#fef3c7', '#92400e'],
+  processing: ['در حال انجام', '#dbeafe', '#1e40af'],
+  paid: ['پرداخت شد', '#d1fae5', '#065f46'],
+  failed: ['ناموفق', '#fee2e2', '#991b1b']
+};
+const FIELD_LABELS = {
+  full_name: 'نام و نام خانوادگی', name: 'نام', username: 'نام کاربری', display_name: 'نام نمایشی', phone: 'شماره موبایل', mobile: 'شماره موبایل',
+  email: 'ایمیل', national_id: 'کد ملی', national_code: 'کد ملی', melli_code: 'کد ملی', melli: 'کد ملی',
+  sheba: 'شماره شبا', iban: 'شماره شبا', sheba_number: 'شماره شبا',
+  card_number: 'شماره کارت', bank_card: 'شماره کارت', card: 'شماره کارت', card_last4: 'چهار رقم آخر کارت',
+  account_holder: 'نام صاحب حساب', account_owner: 'نام صاحب حساب', account_holder_name: 'نام صاحب حساب',
+  holder_name: 'نام صاحب حساب', card_holder: 'نام صاحب حساب', owner_name: 'نام صاحب حساب',
+  bank_name: 'نام بانک', referral_code: 'کد معرف', referred_by: 'کد معرف معرف',
+  points: 'امتیاز', score: 'امتیاز', balance: 'موجودی', wallet_balance: 'موجودی', available_balance: 'موجودی قابل برداشت',
+  id: 'شناسه', user_id: 'شناسه کاربر', application_id: 'شناسه درخواست', campaign_id: 'شناسه کمپین',
+  status: 'وضعیت', review_note: 'یادداشت بررسی', created_at: 'تاریخ ثبت', updated_at: 'آخرین به‌روزرسانی',
+  reviewed_at: 'تاریخ بررسی', reviewed_by: 'بررسی‌کننده', submitted_at: 'تاریخ ارسال', approved_at: 'تاریخ تایید',
+  amount: 'مبلغ', payment_reference: 'شماره پیگیری', paid_at: 'تاریخ پرداخت', processed_at: 'تاریخ پردازش',
+  processed_by: 'پردازش‌کننده', note: 'یادداشت', failure_reason: 'دلیل ناموفق بودن', reason: 'دلیل',
+  storage_path: 'مسیر فایل', sha256: 'هش فایل', mime: 'نوع فایل', mime_type: 'نوع فایل', file_name: 'نام فایل',
+  size: 'حجم فایل', file_size: 'حجم فایل', phone_confirmed_at: 'تاریخ تایید موبایل', last_sign_in_at: 'آخرین ورود',
+  user_reward: 'پاداش کاربر', referral_link: 'لینک ثبت‌نام', conditions: 'شرایط', proof_instructions: 'راهنمای مدرک',
+  is_active: 'فعال', description: 'توضیح', service_name: 'نام سرویس', service_id: 'شناسه سرویس'
+};
+const FIELD_ORDER = [
+  'full_name', 'phone', 'mobile', 'email', 'national_id', 'national_code', 'melli_code',
+  'sheba', 'iban', 'sheba_number', 'card_number', 'bank_card', 'account_holder', 'holder_name',
+  'bank_name', 'referral_code', 'points', 'score', 'balance', 'wallet_balance', 'available_balance'
+];
+const LOADING = '<div class="loading"><div class="spinner"></div>در حال بارگذاری...</div>';
+const PA_KNOWN = ['id', 'user_id', 'application_id', 'amount', 'status', 'card_last4', 'account_holder', 'payment_reference', 'created_at', 'paid_at'];
+const SUPPORT_EMAIL = 'rooyaa.studio@gmail.com';
+const UNLIMITED_LABEL = 'بدون محدودیت';
+const APPROVED_STATUSES = ['approved', 'ready_for_payment', 'paid'];
+
+const state = {
+  apps: [],
+  payouts: [],
+  services: [],
+  users: [],
+  userQuery: '',
+  userSelected: null,
+  userSigned: {},
+  campaigns: [],
+  capacities: {},
+  capsReady: true,
+  svcNote: '',
+  editSvcId: null,
+  editCampId: null,
+  signed: {},
+  appQuery: '',
+  appStatus: '',
+  rpcOk: true,
+  appsNote: '',
+  signError: ''
+};
+
+function dbErrorText(err) {
+  const msg = String(err?.message || err || '');
+  const low = msg.toLowerCase();
+  if (low.includes('already_approved')) {
+    return 'برای این کاربر قبلاً درخواست تأییدشده برای این سرویس/کمپین ثبت شده است.';
+  }
+  if (low.includes('campaign_full')) {
+    return 'سقف درخواست‌های تأییدشده این کمپین پر شده است؛ ابتدا سقف را زیاد کن یا «بدون محدودیت» بگذار.';
+  }
+  if (low.includes('max_approved') && (low.includes('column') || low.includes('schema cache') || err?.code === 'PGRST204')) {
+    return 'ستون max_approved هنوز در دیتابیس نیست؛ فایل supabase/migration_terms_payouts_campaigns.sql را اجرا کن.';
+  }
+  if (low.includes('row-level security') || low.includes('permission denied') || low.includes('not allowed')) {
+    return 'دسترسی رد شد؛ مطمئن شو این حساب در جدول admin_users است و فایل‌های SQL اجرا شده‌اند.';
+  }
+  return msg;
+}
+function parseCap(value) {
+  const raw = normalizeDigits(String(value ?? '')).trim();
+  if (!raw) return { ok: true, value: null };
+  if (!/^\d+$/.test(raw)) return { ok: false, value: null };
+  const n = parseInt(raw, 10);
+  if (!(n >= 0)) return { ok: false, value: null };
+  return { ok: true, value: n > 0 ? n : null };
+}
+function capText(cap) {
+  if (!cap) return UNLIMITED_LABEL;
+  const max = cap.max_approved;
+  if (max === null || max === undefined || Number(max) <= 0) return UNLIMITED_LABEL;
+  return `${faNum(cap.approved_count)} از ${faNum(max)} تأییدشده`;
+}
+function capPill(cap) {
+  if (cap && cap.is_full) {
+    return `<span class="cap-pill cap-full" data-cap-full="1">🔒 پر شده / قفل</span>`;
+  }
+  if (cap && cap.max_approved && Number(cap.max_approved) > 0) {
+    return `<span class="cap-pill cap-ok">${esc(capText(cap))}</span>`;
+  }
+  return `<span class="cap-pill cap-unl">${esc(UNLIMITED_LABEL)}</span>`;
+}
+
+function toast(t) {
+  const el = $('toast');
+  el.textContent = t;
+  el.classList.add('show');
+  clearTimeout(window.__t);
+  window.__t = setTimeout(() => el.classList.remove('show'), 2400);
+}
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function normalizeDigits(s) {
+  const fa = '۰۱۲۳۴۵۶۷۸۹';
+  const ar = '٠١٢٣٤٥٦٧٨٩';
+  return String(s ?? '').replace(/[۰-۹٠-٩]/g, c => {
+    const i = fa.indexOf(c);
+    if (i >= 0) return String(i);
+    return String(ar.indexOf(c));
+  });
+}
+function faNum(n) {
+  return Number(n || 0).toLocaleString('fa-IR');
+}
+function pill(text, map) {
+  const v = map[text] || [text, '#f3f4f6', '#374151'];
+  return `<span class="pill" style="background:${v[1]};color:${v[2]}">${esc(v[0])}</span>`;
+}
+function faDate(s) {
+  if (!s) return '—';
+  try { return new Date(s).toLocaleString('fa-IR', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch { return String(s); }
+}
+function faDateTime(s) {
+  if (!s) return '—';
+  try {
+    return new Date(s).toLocaleString('fa-IR', { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  } catch { return String(s); }
+}
+function formatPhoneFa(raw) {
+  if (!raw) return '—';
+  let d = normalizeDigits(raw).replace(/\D/g, '');
+  if (d.startsWith('0098')) d = d.slice(4);
+  else if (d.startsWith('98') && d.length >= 12) d = d.slice(2);
+  if (d.startsWith('0')) d = d.slice(1);
+  if (d.length === 10) return `0${d.slice(0, 3)} ${d.slice(3, 6)} ${d.slice(6)}`;
+  return String(raw);
+}
+async function copyText(t) {
+  const val = String(t ?? '');
+  if (!val) return;
+  try { await navigator.clipboard.writeText(val); toast('کپی شد'); }
+  catch {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = val; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+      toast('کپی شد');
+    } catch { prompt('کپی کن:', val); }
+  }
+}
+function emptyBox(icon, text) {
+  return `<div class="empty"><span class="big">${icon}</span>${esc(text)}</div>`;
+}
+function labelOf(key) {
+  return FIELD_LABELS[key] || key;
+}
+function fmtVal(key, val) {
+  if (val === null || val === undefined || val === '') return '<span class="muted">—</span>';
+  if (typeof val === 'boolean') return val ? 'بله' : 'خیر';
+  if (typeof val === 'object') return `<span class="mono">${esc(JSON.stringify(val))}</span>`;
+  const s = String(val);
+  if (key === 'status') {
+    const p = STATUS[s] || PAYOUT_STATUS[s];
+    return p ? `<span class="pill" style="background:${p[1]};color:${p[2]}">${esc(p[0])}</span>` : esc(s);
+  }
+  if (/(_at|_date|date)$/.test(key) && /^\d{4}-\d{2}-\d{2}T/.test(s)) return esc(faDateTime(s));
+  if (/(phone|mobile)$/.test(key)) return `<span class="mono">${esc(formatPhoneFa(s))}</span>`;
+  if (['user_id', 'application_id', 'campaign_id', 'id', 'storage_path', 'sha256'].includes(key)) return `<span class="mono">${esc(s)}</span>`;
+  if (['amount', 'user_reward', 'points', 'score', 'balance', 'wallet_balance', 'available_balance'].includes(key) && /^-?\d+$/.test(s)) {
+    return `${esc(Number(s).toLocaleString('fa-IR'))}${['amount', 'user_reward', 'balance', 'wallet_balance', 'available_balance'].includes(key) ? ' <small class="muted">تومان</small>' : ''}`;
+  }
+  return esc(s).replace(/\n/g, '<br>');
+}
+function orderedKeys(obj, skip = []) {
+  const keys = Object.keys(obj || {}).filter(k => !skip.includes(k) && obj[k] !== undefined);
+  const known = FIELD_ORDER.filter(k => keys.includes(k));
+  const rest = keys.filter(k => !FIELD_ORDER.includes(k));
+  return [...known, ...rest];
+}
+function fieldRows(obj, skip = []) {
+  const keys = orderedKeys(obj, skip);
+  if (!keys.length) return '<span class="muted">—</span>';
+  return keys.map(k => {
+    const pretty = FIELD_LABELS[k];
+    return `<div class="k">${esc(pretty || k)}</div><div class="v">${fmtVal(k, obj[k])}</div>`;
+  }).join('');
+}
+function fieldsDetails(title, obj, opts = {}) {
+  const skip = opts.skip || [];
+  const keys = orderedKeys(obj, skip);
+  if (!keys.length) return '';
+  const open = opts.open ? ' open' : '';
+  return `<details${open}><summary>${esc(title)} (${faNum(keys.length)} فیلد)</summary><div class="kv">${fieldRows(obj, skip)}</div></details>`;
+}
+
+// --------------------------- احراز هویت ادمین ---------------------------
+async function isAdmin() {
+  const rpc = await sb.rpc('jaizek_is_admin');
+  if (!rpc.error && typeof rpc.data === 'boolean') return rpc.data;
+  const userRes = await sb.auth.getUser();
+  const uid = userRes.data?.user?.id;
+  if (!uid) return false;
+  const { data, error } = await sb.from('admin_users').select('user_id').eq('user_id', uid).maybeSingle();
+  if (error) throw error;
+  return !!data;
+}
+async function enter() {
+  $('login').hidden = true;
+  $('app').hidden = false;
+  await Promise.all([loadApps(), loadPayouts(), loadUsers(), loadServices()]);
+}
+function leave() {
+  $('app').hidden = true;
+  $('login').hidden = false;
+  $('pass').value = '';
+}
+$('loginBtn').onclick = async () => {
+  $('loginMsg').textContent = '';
+  const email = $('email').value.trim();
+  const password = $('pass').value;
+  if (!email || !password) { $('loginMsg').textContent = 'ایمیل و رمز را وارد کن'; return; }
+  $('loginBtn').textContent = 'در حال ورود...';
+  const { data, error } = await sb.auth.signInWithPassword({ email, password });
+  $('loginBtn').textContent = 'ورود به پنل';
+  if (error) { $('loginMsg').textContent = 'ورود ناموفق: ایمیل یا رمز اشتباه است'; return; }
+  try {
+    if (!(await isAdmin())) {
+      await sb.auth.signOut();
+      $('loginMsg').textContent = 'این حساب مدیر نیست. شناسه این حساب را در جدول admin_users اضافه کن (فایل supabase/admin_panel.sql).';
+      return;
+    }
+  } catch (e) {
+    $('loginMsg').textContent = 'خطا در بررسی دسترسی: ' + e.message;
+    return;
+  }
+  await enter();
+};
+$('logoutBtn').onclick = async () => { await sb.auth.signOut(); leave(); };
+
+document.querySelectorAll('.tabs button').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b === btn));
+    ['apps', 'payouts', 'users', 'services'].forEach(t => $('tab-' + t).hidden = (t !== btn.dataset.tab));
+  };
+});
+
+function isMissingFunction(error) {
+  return !!error && (error.code === 'PGRST202' || /Could not find the function/i.test(error.message || ''));
+}
+// اگر PostgREST خروجی jsonb را داخل یک ردیف بپیچد، بازش می‌کند.
+function unwrapRpcList(data) {
+  if (Array.isArray(data)) {
+    if (data.length === 1 && Array.isArray(data[0])) return data[0];
+    return data.filter(x => x && typeof x === 'object');
+  }
+  return [];
+}
+
+// --------------------------- درخواست‌ها ---------------------------
+function normalizeEmbeddedCampaign(c) {
+  if (!c) return null;
+  const camp = Array.isArray(c) ? c[0] : c;
+  if (!camp) return null;
+  const svc = Array.isArray(camp.services) ? camp.services[0] : camp.services;
+  return { ...camp, service_name: svc?.name || null };
+}
+function normalizeApp(item) {
+  const app = item.application || {};
+  const camp = item.campaign || {};
+  return {
+    id: String(app.id ?? ''),
+    app,
+    profile: item.profile || {},
+    account: item.account || {},
+    campaign: camp,
+    svcName: camp.service_name || 'سرویس',
+    reward: camp.user_reward ?? 0,
+    referral: camp.referral_code || '',
+    docs: Array.isArray(item.documents) ? item.documents.filter(d => d && d.storage_path) : [],
+    summary: item.payouts_summary || null
+  };
+}
+async function loadAppsFallback() {
+  const { data, error } = await sb.from('applications')
+    .select('*, campaigns(user_reward,referral_code,referral_link,conditions,is_active,services(name))')
+    .order('created_at', { ascending: false })
+    .limit(500);
+  if (error) throw error;
+  const rows = data || [];
+  const ids = rows.map(a => a.id).filter(Boolean);
+  const uids = [...new Set(rows.map(a => a.user_id).filter(Boolean))];
+  let docs = [];
+  let profiles = [];
+  if (ids.length) {
+    const r = await sb.from('documents').select('*').in('application_id', ids);
+    docs = r.data || [];
+  }
+  if (uids.length) {
+    const r = await sb.from('profiles').select('*').in('id', uids);
+    profiles = r.error ? [] : (r.data || []);
+  }
+  const pmap = Object.fromEntries(profiles.map(p => [p.id, p]));
+  return rows.map(a => {
+    const app = { ...a };
+    const embedded = app.campaigns;
+    delete app.campaigns;
+    return {
+      application: app,
+      profile: pmap[a.user_id] || {},
+      account: {},
+      campaign: normalizeEmbeddedCampaign(embedded),
+      documents: docs.filter(d => d.application_id === a.id),
+      payouts_summary: null
+    };
+  });
+}
+async function signAllDocs() {
+  state.signError = '';
+  const paths = [...new Set(state.apps.flatMap(vm => vm.docs.map(d => d.storage_path)).filter(Boolean))];
+  if (!paths.length) return;
+  try {
+    const { data, error } = await sb.storage.from(DOC_BUCKET).createSignedUrls(paths, SIGN_TTL);
+    if (error) throw error;
+    let failed = 0;
+    (data || []).forEach(x => {
+      if (x && x.path && x.signedUrl && !x.error) state.signed[x.path] = x.signedUrl;
+      else failed++;
+    });
+    if (failed) state.signError = 'ساخت لینک برای بعضی مدارک ناموفق بود؛ با کلیک روی مدرک دوباره تلاش می‌شود.';
+  } catch (e) {
+    state.signError = 'ساخت لینک امضاشده مدارک ناموفق بود: ' + (e?.message || String(e)) + ' — فایل supabase/admin_panel.sql را اجرا کن.';
+  }
+}
+async function loadApps() {
+  const el = $('appsBody');
+  el.innerHTML = LOADING;
+  state.apps = [];
+  state.signed = {};
+  state.rpcOk = true;
+  state.appsNote = '';
+  try {
+    let items = null;
+    const rpc = await sb.rpc('admin_application_details');
+    if (!rpc.error && rpc.data != null) {
+      items = unwrapRpcList(rpc.data).map(x => ({
+        application: x.application || {},
+        profile: x.profile || {},
+        account: x.account || {},
+        campaign: x.campaign || null,
+        documents: x.documents || [],
+        payouts_summary: x.payouts_summary || null
+      }));
+    } else if (isMissingFunction(rpc.error)) {
+      state.rpcOk = false;
+      items = await loadAppsFallback();
+      state.appsNote = '<div class="note">فایل <span class="mono">supabase/admin_panel.sql</span> اجرا نشده است؛ اطلاعات جدول‌ها نمایش داده می‌شود ولی شماره موبایل، اطلاعات حساب کاربر و فهرست مطمئن مدارک بعد از اجرای آن فایل کامل می‌شود.</div>';
+    } else {
+      el.innerHTML = `<div class="empty">خطا در بارگذاری<br><span class="mono">${esc(rpc.error?.message || '')}</span></div>`;
+      return;
+    }
+    state.apps = (items || []).map(normalizeApp);
+    await signAllDocs();
+    renderApps();
+  } catch (e) {
+    el.innerHTML = `<div class="empty">خطا در بارگذاری<br><span class="mono">${esc(e?.message || String(e))}</span></div>`;
+  }
+}
+function matchApp(vm, q) {
+  if (!q) return true;
+  const qn = normalizeDigits(q).trim().toLowerCase();
+  if (!qn) return true;
+  const parts = [];
+  const push = (obj) => {
+    if (!obj) return;
+    Object.values(obj).forEach(v => {
+      if (v === null || v === undefined) return;
+      if (typeof v === 'object') return;
+      parts.push(String(v));
+    });
+  };
+  push(vm.profile);
+  push(vm.account);
+  push(vm.app);
+  push(vm.campaign);
+  vm.docs.forEach(d => { if (d.storage_path) parts.push(d.storage_path); });
+  parts.push(vm.svcName, vm.referral);
+  const hay = normalizeDigits(parts.join(' ')).toLowerCase();
+  if (hay.includes(qn)) return true;
+  const digits = qn.replace(/[\s\-()]/g, '');
+  if (/^\d+$/.test(digits) && digits.length >= 3) {
+    const phones = [vm.account.phone, vm.profile.phone, vm.profile.mobile].filter(Boolean);
+    for (const ph of phones) {
+      let d = normalizeDigits(ph).replace(/\D/g, '');
+      const variants = [d];
+      if (d.startsWith('98')) { variants.push('0' + d.slice(2)); variants.push(d.slice(2)); }
+      if (d.startsWith('0')) variants.push(d.slice(1));
+      if (variants.some(v => v.includes(digits))) return true;
+    }
+  }
+  return false;
+}
+function isImagePath(path) {
+  return /\.(jpe?g|png|webp|gif|bmp|avif)$/i.test(String(path || ''));
+}
+function docFilename(d) {
+  const path = String(d?.storage_path || '');
+  const base = path.split('/').pop() || 'document';
+  return base;
+}
+function docKey(d) {
+  return String(d.id || d.storage_path || '');
+}
+function docThumbHTML(vm, d) {
+  const path = d.storage_path;
+  const url = state.signed[path];
+  const name = docFilename(d);
+  if (isImagePath(path)) {
+    const key = `${esc(vm.id)}|${esc(docKey(d))}`;
+    const thumb = url
+      ? `<button type="button" class="thumb" data-open-doc="${key}" title="بزرگ‌نمایی مدرک"><img src="${esc(url)}" alt="مدرک ${esc(name)}" loading="lazy" onerror="this.parentElement.classList.add('thumb-err');this.replaceWith(Object.assign(document.createElement('span'),{textContent:'نمایش مدرک'}));"></button>`
+      : `<button type="button" class="thumb thumb-err" data-open-doc="${key}">نمایش مدرک</button>`;
+    return `<div class="doc-item">${thumb}
+      <div class="doc-cap"><span>${esc(faDate(d.created_at))}</span>
+      <button type="button" class="linkbtn" data-dl-path="${esc(path)}" data-dl-name="${esc(name)}">دانلود</button></div>
+    </div>`;
+  }
+  const key = `${esc(vm.id)}|${esc(docKey(d))}`;
+  return `<div class="doc-item doc-file">
+    <div class="row"><span class="mono">${esc(name)}</span><span class="muted">${esc(faDate(d.created_at))}</span></div>
+    <div class="row">
+      <button type="button" class="btn b sm" data-open-doc="${key}">باز کردن فایل</button>
+      <button type="button" class="btn g sm" data-dl-path="${esc(path)}" data-dl-name="${esc(name)}">دانلود</button>
+    </div>
+  </div>`;
+}
+function appCardHTML(vm) {
+  const a = vm.app;
+  const p = vm.profile;
+  const acc = vm.account;
+  const name = p.full_name || 'کاربر';
+  const phoneRaw = acc.phone || p.phone || p.mobile || '';
+  const docs = vm.docs;
+  const summary = vm.summary;
+
+  const docsHtml = docs.length
+    ? `<div class="thumb-grid">${docs.map(d => docThumbHTML(vm, d)).join('')}</div>`
+    : '<span class="muted">مدرکی آپلود نشده</span>';
+
+  let summaryHtml = '';
+  if (summary && (summary.count !== undefined)) {
+    summaryHtml = `<div class="sec">
+      <h3>خلاصه مالی کاربر</h3>
+      <div class="kv">
+        <div class="k">تعداد برداشت‌ها</div><div class="v">${esc(faNum(summary.count || 0))}</div>
+        <div class="k">جمع پرداخت‌شده</div><div class="v">${esc(Number(summary.paid_total || 0).toLocaleString('fa-IR'))} <small class="muted">تومان</small></div>
+        <div class="k">در انتظار / در حال انجام</div><div class="v">${esc(Number(summary.pending_total || 0).toLocaleString('fa-IR'))} <small class="muted">تومان</small></div>
+      </div>
+    </div>`;
+  }
+
+  const hasProfile = p && Object.keys(p).length > 0;
+  const hasAccount = acc && Object.keys(acc).length > 0;
+  const campaignHtml = vm.campaign && (vm.campaign.referral_code || vm.campaign.referral_link)
+    ? `<div class="kv">
+        ${vm.campaign.referral_code ? `<div class="k">کد معرف کمپین</div><div class="v mono">${esc(vm.campaign.referral_code)}</div>` : ''}
+        ${vm.campaign.referral_link ? `<div class="k">لینک ثبت‌نام</div><div class="v"><a href="${esc(vm.campaign.referral_link)}" target="_blank" rel="noopener" class="mono">${esc(vm.campaign.referral_link)}</a></div>` : ''}
+      </div>`
+    : '';
+
+  return `<div class="card" data-app-id="${esc(vm.id)}">
+    <div class="title-row">
+      <span class="svc">${esc(vm.svcName)}</span>
+      ${pill(a.status, STATUS)}
+    </div>
+    <div class="row">
+      <span class="reward">${esc(Number(vm.reward || 0).toLocaleString('fa-IR'))} <small>تومان برای کاربر</small></span>
+      <span class="muted">· ${esc(faDate(a.created_at))}</span>
+    </div>
+    ${a.review_note ? `<div class="muted">یادداشت بررسی: ${esc(a.review_note)}</div>` : ''}
+
+    <div class="sec">
+      <h3>اطلاعات کاربر</h3>
+      <div class="who">
+        <span>👤 <b>${esc(name)}</b></span>
+        <span>📱 <b class="mono">${esc(phoneRaw ? formatPhoneFa(phoneRaw) : '—')}</b>${phoneRaw ? ` <button type="button" class="linkbtn" data-copy="${esc(phoneRaw)}">کپی</button>` : ''}</span>
+      </div>
+      ${hasProfile
+        ? fieldsDetails('همه فیلدهای profiles', p, { open: true })
+        : '<span class="muted">این کاربر ردیفی در جدول profiles ندارد.</span>'}
+      ${hasAccount
+        ? fieldsDetails('اطلاعات حساب کاربری (auth)', acc, { open: true })
+        : (state.rpcOk ? '' : '<span class="muted">اطلاعات حساب کاربری (موبایل/ایمیل) بعد از اجرای فایل SQL پنل نمایش داده می‌شود.</span>')}
+      ${summaryHtml}
+    </div>
+
+    <div class="sec">
+      <h3>جزئیات درخواست</h3>
+      ${fieldsDetails('همه فیلدهای applications', a, { open: true, skip: ['campaigns'] })}
+      ${campaignHtml}
+    </div>
+
+    <div class="sec">
+      <h3>مدارک (${esc(faNum(docs.length))})</h3>
+      ${docsHtml}
+    </div>
+
+    <div class="actions">
+      <button class="btn b" data-set="${esc(vm.id)}|under_review">بررسی</button>
+      <button class="btn y" data-set="${esc(vm.id)}|needs_correction">اصلاح</button>
+      <button class="btn g" data-set="${esc(vm.id)}|approved">تایید</button>
+      <button class="btn r" data-set="${esc(vm.id)}|rejected">رد</button>
+    </div>
+    <div class="row">
+      <span class="muted">کد پیگیری / شناسه درخواست: <span class="mono">${esc(vm.id)}</span></span>
+      <button class="btn s sm" data-copy="${esc(vm.id)}">کپی کد پیگیری</button>
+      <button class="btn s sm" data-copy="${esc(a.user_id || '')}">کپی شناسه کاربر</button>
+    </div>
+  </div>`;
+}
+function renderApps() {
+  const el = $('appsBody');
+  const total = state.apps.length;
+  const q = state.appQuery;
+  const st = state.appStatus;
+  let note = state.appsNote || '';
+  if (state.signError) note += `<div class="note err">${esc(state.signError)}</div>`;
+  if (!total) {
+    el.innerHTML = note + emptyBox('📭', 'هنوز درخواستی ثبت نشده');
+    return;
+  }
+  const list = state.apps.filter(vm => (!st || vm.app.status === st) && matchApp(vm, q));
+  const meta = `<div class="muted" style="margin:0 4px 8px">${esc(faNum(list.length))} از ${esc(faNum(total))} درخواست${st || q.trim() ? ' (فیلتر شده)' : ''}</div>`;
+  if (!list.length) {
+    el.innerHTML = note + meta + emptyBox('🔎', 'درخواستی با این جستجو یا فیلتر پیدا نشد');
+    return;
+  }
+  el.innerHTML = note + meta + list.map(appCardHTML).join('');
+}
+
+// ---------- ثبت وضعیت، کپی، مدرک و لایت‌باکس ----------
+async function ensureSigned(path) {
+  if (state.signed[path]) return state.signed[path];
+  const { data, error } = await sb.storage.from(DOC_BUCKET).createSignedUrl(path, SIGN_TTL);
+  if (error) throw error;
+  state.signed[path] = data.signedUrl;
+  return data.signedUrl;
+}
+async function downloadDoc(path, name) {
+  try {
+    const { data, error } = await sb.storage.from(DOC_BUCKET).createSignedUrl(path, SIGN_TTL, { download: name || docFilename({ storage_path: path }) });
+    if (error) throw error;
+    const a = document.createElement('a');
+    a.href = data.signedUrl;
+    a.download = name || '';
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  } catch (e) {
+    toast('خطا در ساخت لینک دانلود: ' + (e?.message || String(e)));
+  }
+}
+let lightboxDoc = null;
+let lbZoom = 1;
+function applyLbZoom(next) {
+  const img = $('lbBody').querySelector('img');
+  if (!img) { lbZoom = 1; return; }
+  lbZoom = Math.min(4, Math.max(0.5, Math.round(next * 10) / 10));
+  img.style.zoom = String(lbZoom);
+  img.classList.toggle('zoomed', lbZoom > 1);
+  $('lbZoomLabel').textContent = `${Math.round(lbZoom * 100).toLocaleString('fa-IR')}٪`;
+}
+function setLbZoomControls(show) {
+  ['lbZoomOut', 'lbZoomReset', 'lbZoomIn', 'lbZoomLabel'].forEach(id => { $(id).hidden = !show; });
+}
+async function openDoc(appId, key) {
+  const vm = state.apps.find(v => v.id === appId);
+  const d = vm?.docs.find(x => docKey(x) === key);
+  if (!d) { toast('مدرک پیدا نشد'); return; }
+  let url;
+  try { url = await ensureSigned(d.storage_path); }
+  catch (e) { toast('خطا در ساخت لینک: ' + (e?.message || String(e))); return; }
+  const name = docFilename(d);
+  const image = isImagePath(d.storage_path);
+  lightboxDoc = { path: d.storage_path, name, image };
+  $('lbTitle').textContent = `${name} — ${faDateTime(d.created_at)}`;
+  $('lbBody').innerHTML = image
+    ? `<img src="${esc(url)}" alt="مدرک ${esc(name)}">`
+    : `<div class="lb-file">فایل غیرتصویری (PDF یا سند)<br><span class="mono">${esc(name)}</span><a href="${esc(url)}" target="_blank" rel="noopener">باز کردن فایل در تب جدید</a></div>`;
+  $('lbOpen').href = url;
+  setLbZoomControls(image);
+  lbZoom = 1;
+  applyLbZoom(1);
+  if (image) {
+    const img = $('lbBody').querySelector('img');
+    if (img) {
+      img.addEventListener('dblclick', () => applyLbZoom(lbZoom > 1 ? 1 : 2));
+      img.addEventListener('error', () => {
+        $('lbBody').innerHTML = `<div class="lb-file">نمایش تصویر ممکن نشد<br><span class="mono">${esc(name)}</span><a href="${esc(url)}" target="_blank" rel="noopener">باز کردن فایل در تب جدید</a></div>`;
+        setLbZoomControls(false);
+      });
+    }
+  }
+  const lb = $('lightbox');
+  lb.hidden = false;
+  document.body.style.overflow = 'hidden';
+  renderApps();
+}
+function closeLightbox() {
+  $('lightbox').hidden = true;
+  $('lbBody').innerHTML = '';
+  lightboxDoc = null;
+  lbZoom = 1;
+  document.body.style.overflow = '';
+}
+$('lbClose').onclick = closeLightbox;
+$('lightbox').addEventListener('click', (e) => { if (e.target === $('lightbox')) closeLightbox(); });
+$('lbDl').onclick = () => { if (lightboxDoc) downloadDoc(lightboxDoc.path, lightboxDoc.name); };
+$('lbZoomIn').onclick = () => applyLbZoom(lbZoom + 0.25);
+$('lbZoomOut').onclick = () => applyLbZoom(lbZoom - 0.25);
+$('lbZoomReset').onclick = () => applyLbZoom(1);
+$('lbBody').addEventListener('wheel', (e) => {
+  if (!e.ctrlKey || !lightboxDoc?.image) return;
+  e.preventDefault();
+  applyLbZoom(lbZoom + (e.deltaY < 0 ? 0.25 : -0.25));
+}, { passive: false });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('lightbox').hidden) closeLightbox(); });
+
+$('tab-apps').addEventListener('click', async (e) => {
+  const t = e.target.closest('button');
+  if (!t) return;
+  if (t.dataset.copy !== undefined) { copyText(t.dataset.copy); return; }
+  if (t.dataset.openDoc) {
+    const [appId, key] = t.dataset.openDoc.split('|');
+    openDoc(appId, key);
+    return;
+  }
+  if (t.dataset.dlPath) {
+    downloadDoc(t.dataset.dlPath, t.dataset.dlName);
+    return;
+  }
+  if (t.dataset.set) {
+    const [id, status] = t.dataset.set.split('|');
+    let note = null;
+    if (status === 'rejected' || status === 'needs_correction') {
+      note = prompt('دلیل را بنویس (اختیاری):');
+      if (note === null) return;
+    }
+    const { error } = await sb.rpc('admin_set_status', { p_application: id, p_status: status, p_note: note || null });
+    if (error) { toast('خطا: ' + error.message); return; }
+    toast('وضعیت تغییر کرد');
+    await Promise.all([loadApps(), loadPayouts()]);
+  }
+});
+$('appSearch').addEventListener('input', (e) => {
+  state.appQuery = e.target.value;
+  renderApps();
+});
+$('appStatusFilter').innerHTML = '<option value="">همه وضعیت‌ها</option>' +
+  Object.keys(STATUS).map(k => `<option value="${esc(k)}">${esc(STATUS[k][0])}</option>`).join('');
+$('appStatusFilter').addEventListener('change', (e) => {
+  state.appStatus = e.target.value;
+  renderApps();
+});
+
+// --------------------------- برداشت‌ها ---------------------------
+function payoutCardHTML(vm) {
+  const p = vm.raw;
+  const prof = vm.profile || {};
+  const acc = vm.account || {};
+  const holder = prof.full_name || '';
+  const phoneRaw = acc.phone || prof.phone || '';
+  const extraSkip = [...PA_KNOWN];
+  const extraHtml = orderedKeys(p, extraSkip).length
+    ? `<div class="kv">${fieldRows(p, extraSkip)}</div>`
+    : '';
+  return `<div class="card">
+    <div class="title-row">
+      <span class="reward">${esc(Number(p.amount || 0).toLocaleString('fa-IR'))} <small>تومان</small></span>
+      ${pill(p.status, PAYOUT_STATUS)}
+    </div>
+    <div class="row">
+      <span>کارت: <b class="mono">****${esc(p.card_last4 || '----')}</b></span>
+      <span>نام صاحب حساب: <b class="payout-holder" data-holder="${esc(vm.id)}">${esc(p.account_holder || '—')}</b>${!p.account_holder && holder ? ` <span class="muted">(نام پروفایل: ${esc(holder)})</span>` : ''}</span>
+      <span class="muted">· ${esc(faDate(p.created_at))}</span>
+      ${p.status !== 'paid' && p.paid_at ? `<span class="muted">· ثبت پرداخت: ${esc(faDate(p.paid_at))}</span>` : ''}
+    </div>
+    <div class="payout-user">
+      <span>نام کاربر (پروفایل): <b>${esc(holder || '—')}</b></span>
+      <span>موبایل: <b class="mono">${esc(phoneRaw ? formatPhoneFa(phoneRaw) : '—')}</b></span>
+      ${vm.id ? `<span class="muted">شناسه کاربر: <span class="mono">${esc(String(p.user_id || '').slice(0, 8))}</span></span>` : ''}
+    </div>
+    ${extraHtml ? `<div class="sec"><h3>فیلدهای دیگر پرداخت (payouts)</h3>${extraHtml}</div>` : ''}
+    ${p.payment_reference ? `<div class="muted">شماره پیگیری: <span class="mono">${esc(p.payment_reference)}</span></div>` : ''}
+    ${p.paid_at ? `<div class="muted">تاریخ پرداخت: ${esc(faDateTime(p.paid_at))}</div>` : ''}
+    ${vm.id ? `<div class="row">
+      <span class="muted">شناسه برداشت: <span class="mono">${esc(vm.id)}</span></span>
+      <button class="btn s sm" data-copy="${esc(vm.id)}">کپی شناسه برداشت</button>
+      ${p.user_id ? `<button class="btn s sm" data-copy="${esc(p.user_id)}">کپی شناسه کاربر</button>` : ''}
+      ${p.application_id ? `<button class="btn s sm" data-copy="${esc(p.application_id)}">کپی شناسه درخواست</button>` : ''}
+    </div>` : ''}
+    <div class="divider"></div>
+    <div class="row">
+      <button class="btn b sm" data-card="${esc(vm.id)}">نمایش و کپی شماره کارت</button>
+      ${p.status !== 'paid' ? `<button class="btn g sm" data-paid="${esc(vm.id)}">ثبت پرداخت</button>` : ''}
+    </div>
+    <div class="mono cardout" data-cardout="${esc(vm.id)}"></div>
+  </div>`;
+}
+function renderPayouts() {
+  const el = $('payoutsBody');
+  if (!state.payouts.length) {
+    el.innerHTML = emptyBox('💳', 'هنوز درخواست برداشتی نیست');
+    return;
+  }
+  el.innerHTML = `<div class="muted" style="margin:0 4px 8px">${esc(faNum(state.payouts.length))} برداشت</div>` +
+    state.payouts.map(payoutCardHTML).join('');
+}
+async function loadPayouts() {
+  const el = $('payoutsBody');
+  el.innerHTML = LOADING;
+  state.payouts = [];
+  try {
+    let items = null;
+    const rpc = await sb.rpc('admin_payout_details');
+    if (!rpc.error && rpc.data != null) {
+      items = unwrapRpcList(rpc.data).map(x => ({ payout: x.payout || {}, profile: x.profile || {}, account: x.account || {} }));
+    } else if (isMissingFunction(rpc.error)) {
+      const { data, error } = await sb.from('payouts')
+        .select('*')
+        .order('created_at', { ascending: false })
+        .limit(500);
+      if (error) throw error;
+      const rows = data || [];
+      const uids = [...new Set(rows.map(p => p.user_id).filter(Boolean))];
+      let pmap = {};
+      if (uids.length) {
+        const r = await sb.from('profiles').select('*').in('id', uids);
+        if (!r.error) pmap = Object.fromEntries((r.data || []).map(x => [x.id, x]));
+      }
+      items = rows.map(p => ({ payout: p, profile: pmap[p.user_id] || {}, account: {} }));
+    } else {
+      el.innerHTML = `<div class="empty">خطا در بارگذاری<br><span class="mono">${esc(rpc.error?.message || '')}</span></div>`;
+      return;
+    }
+    state.payouts = items.map(x => ({
+      id: String(x.payout.id ?? ''),
+      raw: x.payout,
+      profile: x.profile,
+      account: x.account
+    }));
+    renderPayouts();
+  } catch (e) {
+    el.innerHTML = `<div class="empty">خطا در بارگذاری<br><span class="mono">${esc(e?.message || String(e))}</span></div>`;
+  }
+}
+$('tab-payouts').addEventListener('click', async (e) => {
+  const t = e.target.closest('button');
+  if (!t) return;
+  if (t.dataset.copy !== undefined) { copyText(t.dataset.copy); return; }
+  if (t.dataset.card) {
+    const out = document.querySelector(`[data-cardout="${CSS.escape(t.dataset.card)}"]`);
+    if (out && out.dataset.loading === '1') return;
+    if (out) { out.dataset.loading = '1'; out.textContent = 'در حال دریافت شماره کارت...'; }
+    const { data, error } = await sb.rpc('admin_get_card', { p_payout: t.dataset.card });
+    if (error) {
+      toast('خطا: ' + error.message);
+      if (out) { out.dataset.loading = ''; out.textContent = ''; }
+      return;
+    }
+    const card = String(data ?? '');
+    if (out) {
+      out.dataset.loading = '';
+      out.innerHTML = card
+        ? `شماره کارت: <button type="button" class="btn s sm mono" data-copy="${esc(card)}">${esc(card)}</button>`
+        : '<span class="muted">شماره کارت در دسترس نیست</span>';
+    }
+    if (card) copyText(card);
+  }
+  if (t.dataset.paid) {
+    const ref = prompt('شماره پیگیری واریز را وارد کن:');
+    if (ref === null) return;
+    if (!ref.trim()) { toast('شماره پیگیری خالی است'); return; }
+    const { error } = await sb.rpc('admin_mark_paid', { p_payout: t.dataset.paid, p_ref: ref.trim() });
+    if (error) { toast('خطا: ' + error.message); return; }
+    toast('پرداخت ثبت شد');
+    await Promise.all([loadPayouts(), loadApps()]);
+  }
+});
+
+// --------------------------- سرویس‌ها و کمپین‌ها ---------------------------
+function findService(id) { return state.services.find(s => String(s.id) === String(id)); }
+function findCampaign(id) { return state.campaigns.find(c => String(c.id) === String(id)); }
+
+function svcEditBox(s) {
+  return `<div class="edit-box" data-edit-svc="${esc(s.id)}">
+    <h3>ویرایش سرویس</h3>
+    <div class="field"><label>نام سرویس</label><input id="editSvcName" value="${esc(s.name || '')}"></div>
+    <div class="field"><label>توضیح کوتاه</label><textarea id="editSvcDesc">${esc(s.description || '')}</textarea></div>
+    <div class="svc-actions">
+      <button class="btn primary sm" data-act="svc-save" data-id="${esc(s.id)}">ذخیره تغییرات</button>
+      <button class="btn s sm" data-act="svc-cancel">انصراف</button>
+    </div>
+  </div>`;
+}
+
+function campEditBox(c) {
+  const maxVal = c.max_approved && Number(c.max_approved) > 0 ? String(c.max_approved) : '';
+  return `<div class="edit-box" data-edit-camp="${esc(c.id)}">
+    <h3>ویرایش کمپین</h3>
+    <div class="grid2">
+      <div class="field"><label>کد معرف ما</label><input id="editCampCode" class="mono" value="${esc(c.referral_code || '')}"></div>
+      <div class="field"><label>پاداش کاربر (تومان)</label><input id="editCampReward" type="number" value="${esc(c.user_reward ?? '')}"></div>
+    </div>
+    <div class="field"><label>لینک ثبت‌نام (اختیاری)</label><input id="editCampLink" class="mono" dir="ltr" value="${esc(c.referral_link || '')}"></div>
+    <div class="field"><label>شرایط دریافت پاداش</label><textarea id="editCampCond">${esc(c.conditions || '')}</textarea></div>
+    <div class="field"><label>مدارک لازم و توضیح</label><textarea id="editCampProof">${esc(c.proof_instructions || '')}</textarea></div>
+    <div class="field"><label>سقف تعداد درخواست تأییدشده (خالی یا ۰ = ${UNLIMITED_LABEL})</label>
+      <input id="editCampMax" type="number" min="0" placeholder="مثلاً ۸ — خالی = ${UNLIMITED_LABEL}" value="${esc(maxVal)}">
+    </div>
+    <div class="svc-actions">
+      <button class="btn primary sm" data-act="camp-save" data-id="${esc(c.id)}">ذخیره تغییرات</button>
+      <button class="btn s sm" data-act="camp-cancel">انصراف</button>
+    </div>
+  </div>`;
+}
+
+function campCardHTML(c) {
+  const cap = state.capacities[c.id] || {
+    campaign_id: c.id,
+    max_approved: c.max_approved ?? null,
+    approved_count: null,
+    is_full: false
+  };
+  const inactive = c.is_active === false;
+  const editing = state.editCampId === c.id;
+  return `<div class="camp-box ${inactive ? 'inactive' : ''}" data-camp-id="${esc(c.id)}">
+    <div class="title-row">
+      <span>کد: <b class="mono">${esc(c.referral_code || '—')}</b> · پاداش: <b>${esc(faNum(c.user_reward))}</b> تومان</span>
+      <span style="display:flex; gap:6px; flex-wrap:wrap; align-items:center">
+        ${inactive ? '<span class="pill" style="background:#f3f4f6;color:#6b7280">غیرفعال</span>' : ''}
+        ${capPill(cap)}
+      </span>
+    </div>
+    <div class="muted" style="margin-top:4px">
+      ${candidateMeta(c)}
+    </div>
+    <div class="camp-actions">
+      <button class="btn b sm" data-act="camp-edit" data-id="${esc(c.id)}">ویرایش / تغییر سقف</button>
+      <button class="btn y sm" data-act="camp-toggle" data-id="${esc(c.id)}">${inactive ? 'فعال کردن' : 'غیرفعال کردن'}</button>
+      <button class="btn r sm" data-act="camp-del" data-id="${esc(c.id)}">حذف</button>
+    </div>
+    ${editing ? campEditBox(c) : ''}
+  </div>`;
+}
+
+function candidateMeta(c) {
+  const parts = [];
+  const cap = state.capacities[c.id];
+  if (cap && cap.approved_count !== null && cap.approved_count !== undefined) {
+    parts.push(`تعداد تأییدشده: ${faNum(cap.approved_count)}`);
+  }
+  if (cap && cap.max_approved) parts.push(`سقف: ${faNum(cap.max_approved)}`);
+  else parts.push(`سقف: ${UNLIMITED_LABEL}`);
+  if (c.referral_link) parts.push(`لینک: ${c.referral_link}`);
+  return parts.map(esc).join(' · ');
+}
+
+function renderServices() {
+  const el = $('tab-services');
+  const services = state.services;
+  const camps = state.campaigns;
+  const note = state.svcNote || '';
+  const svcHtml = services.length
+    ? services.map(s => {
+        const editable = state.editSvcId === s.id;
+        const svcCamps = camps.filter(c => String(c.service_id) === String(s.id));
+        const inactive = s.is_active === false;
+        return `<div class="card svc-card ${inactive ? 'inactive' : ''}" data-svc-id="${esc(s.id)}">
+          <div class="title-row">
+            <span class="svc">${esc(s.name)}</span>
+            ${inactive
+              ? '<span class="pill" style="background:#f3f4f6;color:#6b7280">غیرفعال</span>'
+              : '<span class="pill" style="background:#dcfce7;color:#166534">فعال</span>'}
+          </div>
+          ${s.description ? `<div class="muted">${esc(s.description)}</div>` : ''}
+          <div class="svc-actions">
+            <button class="btn b sm" data-act="svc-edit" data-id="${esc(s.id)}">ویرایش</button>
+            <button class="btn y sm" data-act="svc-toggle" data-id="${esc(s.id)}">${inactive ? 'فعال کردن' : 'غیرفعال کردن'}</button>
+            <button class="btn r sm" data-act="svc-del" data-id="${esc(s.id)}">حذف</button>
+          </div>
+          ${editable ? svcEditBox(s) : ''}
+          ${svcCamps.length
+            ? svcCamps.map(campCardHTML).join('')
+            : '<div class="muted" style="margin-top:8px">کمپینی ندارد</div>'}
+        </div>`;
+      }).join('')
+    : emptyBox('🧩', 'هنوز سرویسی ثبت نشده');
+
+  el.innerHTML = `
+    ${note}
+    <div class="card section-title"><h2>سرویس‌ها و کمپین‌ها</h2></div>
+    ${svcHtml}
+
+    <div class="card section-title"><h2>افزودن سرویس</h2></div>
+    <div class="card">
+      <div class="field"><label>نام سرویس</label><input id="svcName" placeholder="مثلا بلوبانک"></div>
+      <div class="field"><label>توضیح کوتاه</label><textarea id="svcDesc" placeholder="افتتاح حساب و کارت بلو با کد دعوت ما"></textarea></div>
+      <button class="btn primary" id="addSvc">افزودن سرویس</button>
+    </div>
+
+    <div class="card section-title"><h2>افزودن کمپین به سرویس</h2></div>
+    <div class="card">
+      <div class="field"><label>سرویس</label>
+        <select id="campSvc">${services.map(s => `<option value="${esc(s.id)}">${esc(s.name)}${s.is_active === false ? ' (غیرفعال)' : ''}</option>`).join('')}</select>
+      </div>
+      <div class="field"><label>کد معرف ما</label><input id="campCode" class="mono" placeholder="MFG4YY"></div>
+      <div class="field"><label>لینک ثبت‌نام (اختیاری)</label><input id="campLink" class="mono" placeholder="https://..." dir="ltr"></div>
+      <div class="grid2">
+        <div class="field"><label>پاداش کاربر (تومان)</label><input id="campReward" type="number" placeholder="60000"></div>
+        <div class="field"><label>سقف تعداد درخواست تأییدشده</label>
+          <input id="campMax" type="number" min="0" placeholder="خالی = ${UNLIMITED_LABEL}">
+        </div>
+      </div>
+      <div class="field"><label>شرایط دریافت پاداش</label><textarea id="campCond" placeholder="حساب باز شود، احراز هویت کامل شود..."></textarea></div>
+      <div class="field"><label>مدرک لازم و چه چیزی پوشانده شود</label><textarea id="campProof" placeholder="عکس صفحه تایید ثبت‌نام؛ کد ملی و شماره موبایل را بپوشان"></textarea></div>
+      <button class="btn primary" id="addCamp">افزودن کمپین</button>
+    </div>`;
+
+  $('addSvc').onclick = async () => {
+    const name = $('svcName').value.trim();
+    if (!name) { toast('نام سرویس را بنویس'); return; }
+    const { error } = await sb.from('services').insert({ name, description: $('svcDesc').value.trim() || null });
+    if (error) { toast('خطا: ' + dbErrorText(error)); return; }
+    toast('سرویس اضافه شد');
+    await loadServices();
+  };
+  $('addCamp').onclick = async () => {
+    const service_id = $('campSvc').value;
+    const referral_code = $('campCode').value.trim();
+    const user_reward = parseInt(normalizeDigits($('campReward').value), 10);
+    if (!service_id) { toast('اول یک سرویس بساز'); return; }
+    if (!referral_code || !(user_reward >= 0)) { toast('کد و مبلغ پاداش را کامل کن'); return; }
+    const cap = parseCap($('campMax').value);
+    if (!cap.ok) { toast('سقف باید عدد صحیح ۰ یا بیشتر باشد (خالی = بدون محدودیت)'); return; }
+    const { error } = await sb.from('campaigns').insert({
+      service_id, referral_code, referral_link: $('campLink').value.trim() || null,
+      user_reward, conditions: $('campCond').value.trim() || null, proof_instructions: $('campProof').value.trim() || null,
+      max_approved: cap.value
+    });
+    if (error) { toast('خطا: ' + dbErrorText(error)); return; }
+    toast('کمپین اضافه شد');
+    await loadServices();
+  };
+}
+
+async function loadServices() {
+  const el = $('tab-services');
+  el.innerHTML = LOADING;
+  state.svcNote = '';
+  try {
+    const sres = await sb.from('services').select('*').order('created_at');
+    if (sres.error) throw sres.error;
+    const cres = await sb.from('campaigns').select('*').order('created_at');
+    if (cres.error) throw cres.error;
+    state.services = sres.data || [];
+    state.campaigns = cres.data || [];
+    state.capacities = {};
+    state.capsReady = true;
+
+    const capRes = await sb.rpc('campaign_capacities');
+    if (!capRes.error && capRes.data != null) {
+      let capList = capRes.data;
+      if (typeof capList === 'string') { try { capList = JSON.parse(capList); } catch { capList = []; } }
+      if (!Array.isArray(capList)) capList = unwrapRpcList(capList);
+      capList.forEach(x => { if (x && x.campaign_id) state.capacities[x.campaign_id] = x; });
+    } else if (isMissingFunction(capRes.error)) {
+      state.capsReady = false;
+      state.svcNote = '<div class="note">تابع <span class="mono">campaign_capacities</span> هنوز در دیتابیس نیست؛ شمارش تأییدشده‌ها تقریبی است و قفل خودکار فقط در اپ و سرور بعد از اجرای فایل <span class="mono">supabase/migration_terms_payouts_campaigns.sql</span> اعمال می‌شود.</div>';
+      const counts = {};
+      const ares = await sb.from('applications').select('campaign_id,status').in('status', APPROVED_STATUSES);
+      if (!ares.error) (ares.data || []).forEach(a => { counts[a.campaign_id] = (counts[a.campaign_id] || 0) + 1; });
+      state.campaigns.forEach(c => {
+        const maxRaw = c.max_approved;
+        const max = (maxRaw === null || maxRaw === undefined || Number(maxRaw) <= 0) ? null : Number(maxRaw);
+        const n = counts[c.id] || 0;
+        state.capacities[c.id] = {
+          campaign_id: c.id,
+          max_approved: maxRaw ?? null,
+          approved_count: n,
+          is_full: max !== null && n >= max
+        };
+      });
+    } else if (capRes.error) {
+      state.capsReady = false;
+      state.svcNote = `<div class="note err">خطا در خواندن ظرفیت کمپین‌ها: ${esc(dbErrorText(capRes.error))}</div>`;
+    }
+    renderServices();
+  } catch (e) {
+    el.innerHTML = `<div class="empty">خطا در بارگذاری<br><span class="mono">${esc(dbErrorText(e))}</span></div>`;
+  }
+}
+
+$('tab-services').addEventListener('click', async (e) => {
+  const btn = e.target.closest('button[data-act]');
+  if (!btn) return;
+  const act = btn.dataset.act;
+  const id = btn.dataset.id || '';
+  try {
+    if (act === 'svc-edit') {
+      state.editSvcId = id;
+      state.editCampId = null;
+      renderServices();
+      return;
+    }
+    if (act === 'svc-cancel') {
+      state.editSvcId = null;
+      renderServices();
+      return;
+    }
+    if (act === 'svc-save') {
+      const name = $('editSvcName')?.value.trim() || '';
+      if (!name) { toast('نام سرویس را بنویس'); return; }
+      const { error } = await sb.from('services')
+        .update({ name, description: $('editSvcDesc')?.value.trim() || null })
+        .eq('id', id);
+      if (error) { toast('خطا: ' + dbErrorText(error)); return; }
+      state.editSvcId = null;
+      toast('سرویس ویرایش شد');
+      await loadServices();
+      return;
+    }
+    if (act === 'svc-toggle') {
+      const s = findService(id);
+      if (!s) return;
+      const { error } = await sb.from('services').update({ is_active: s.is_active === false }).eq('id', id);
+      if (error) { toast('خطا: ' + dbErrorText(error)); return; }
+      toast(s.is_active === false ? 'سرویس فعال شد' : 'سرویس غیرفعال شد');
+      await loadServices();
+      return;
+    }
+    if (act === 'svc-del') {
+      const s = findService(id);
+      if (!s) return;
+      if (!confirm(`سرویس «${s.name}» حذف شود؟ این کار برگشت‌پذیر نیست.`)) return;
+      const { error } = await sb.from('services').delete().eq('id', id);
+      if (error) { toast('خطا: ' + dbErrorText(error) + ' (اگر کمپین یا درخواستی دارد، به جای حذف غیرفعالش کن)'); return; }
+      toast('سرویس حذف شد');
+      await loadServices();
+      return;
+    }
+    if (act === 'camp-edit') {
+      state.editCampId = id;
+      state.editSvcId = null;
+      renderServices();
+      return;
+    }
+    if (act === 'camp-cancel') {
+      state.editCampId = null;
+      renderServices();
+      return;
+    }
+    if (act === 'camp-save') {
+      const referral_code = $('editCampCode')?.value.trim() || '';
+      const user_reward = parseInt(normalizeDigits($('editCampReward')?.value || ''), 10);
+      if (!referral_code || !(user_reward >= 0)) { toast('کد معرف و مبلغ پاداش را کامل کن'); return; }
+      const cap = parseCap($('editCampMax')?.value || '');
+      if (!cap.ok) { toast('سقف باید عدد صحیح ۰ یا بیشتر باشد (خالی یا ۰ = بدون محدودیت)'); return; }
+      const { error } = await sb.from('campaigns').update({
+        referral_code,
+        referral_link: $('editCampLink')?.value.trim() || null,
+        user_reward,
+        conditions: $('editCampCond')?.value.trim() || null,
+        proof_instructions: $('editCampProof')?.value.trim() || null,
+        max_approved: cap.value
+      }).eq('id', id);
+      if (error) { toast('خطا: ' + dbErrorText(error)); return; }
+      state.editCampId = null;
+      toast(cap.value === null ? 'کمپین ذخیره شد — بدون محدودیت' : `کمپین ذخیره شد — سقف ${faNum(cap.value)}`);
+      await loadServices();
+      return;
+    }
+    if (act === 'camp-toggle') {
+      const c = findCampaign(id);
+      if (!c) return;
+      const { error } = await sb.from('campaigns').update({ is_active: c.is_active === false }).eq('id', id);
+      if (error) { toast('خطا: ' + dbErrorText(error)); return; }
+      toast(c.is_active === false ? 'کمپین فعال شد' : 'کمپین غیرفعال شد');
+      await loadServices();
+      return;
+    }
+    if (act === 'camp-del') {
+      const c = findCampaign(id);
+      if (!c) return;
+      if (!confirm(`کمپین با کد «${c.referral_code}» حذف شود؟ این کار برگشت‌پذیر نیست.`)) return;
+      const { error } = await sb.from('campaigns').delete().eq('id', id);
+      if (error) { toast('خطا: ' + dbErrorText(error) + ' (اگر درخواستی دارد، به جای حذف غیرفعالش کن)'); return; }
+      toast('کمپین حذف شد');
+      await loadServices();
+      return;
+    }
+  } catch (err) {
+    toast('خطا: ' + dbErrorText(err));
+  }
+});
+
+// --------------------------- کاربران ---------------------------
+function userDisplayName(u) {
+  return String(u?.display_name || u?.full_name || '').trim() || 'کاربر';
+}
+function userTermsPill(accepted) {
+  return accepted
+    ? '<span class="pill" style="background:#dcfce7;color:#166534">پذیرفته شده</span>'
+    : '<span class="pill" style="background:#fee2e2;color:#991b1b">پذیرفته نشده</span>';
+}
+async function signUserDocs(detail) {
+  state.userSigned = {};
+  const docs = Array.isArray(detail.documents) ? detail.documents : [];
+  const paths = [...new Set(docs.map(d => d.storage_path).filter(Boolean))];
+  if (!paths.length) return;
+  try {
+    const { data, error } = await sb.storage.from(DOC_BUCKET).createSignedUrls(paths, SIGN_TTL);
+    if (error) throw error;
+    (data || []).forEach(x => {
+      if (x && x.path && x.signedUrl && !x.error) state.userSigned[x.path] = x.signedUrl;
+    });
+  } catch {}
+}
+async function loadUsers() {
+  const el = $('usersBody');
+  el.innerHTML = LOADING;
+  state.userSelected = null;
+  state.userSigned = {};
+  try {
+    const { data, error } = await sb.rpc('admin_search_users', { p_query: state.userQuery || null });
+    if (error) {
+      if (isMissingFunction(error)) {
+        el.innerHTML = '<div class="note">فایل <span class="mono">supabase/migration_admin_users_search.sql</span> را در Supabase اجرا کن تا جست‌وجو و جزئیات کاربران فعال شود.</div>';
+        return;
+      }
+      throw error;
+    }
+    let list = data;
+    if (typeof list === 'string') { try { list = JSON.parse(list); } catch { list = []; } }
+    if (!Array.isArray(list)) list = unwrapRpcList(list);
+    state.users = list
+      .filter(x => x && typeof x === 'object')
+      .map(x => ({ ...x, user_id: String(x.user_id || '') }))
+      .filter(x => x.user_id);
+    renderUsers();
+  } catch (e) {
+    el.innerHTML = `<div class="empty">خطا در جست‌وجوی کاربران<br><span class="mono">${esc(dbErrorText(e))}</span></div>`;
+  }
+}
+function renderUsers() {
+  if (state.userSelected) { renderUserDetails(); return; }
+  const el = $('usersBody');
+  if (!state.users.length) {
+    el.innerHTML = emptyBox('👥', state.userQuery.trim() ? 'کاربری با این جست‌وجو پیدا نشد' : 'هنوز کاربری ثبت نشده');
+    return;
+  }
+  const meta = `<div class="muted" style="margin:0 4px 8px">${esc(faNum(state.users.length))} کاربر</div>`;
+  const cards = state.users.map(u => {
+    const name = userDisplayName(u);
+    const uname = u.username ? `@${u.username}` : '—';
+    const phone = u.phone ? formatPhoneFa(u.phone) : '—';
+    return `<div class="card" data-user-id="${esc(u.user_id)}">
+      <div class="title-row">
+        <span class="svc">${esc(name)}</span>
+        ${userTermsPill(!!u.terms_accepted)}
+      </div>
+      <div class="kv">
+        <div class="k">نام کاربری</div><div class="v mono">${esc(uname)}</div>
+        <div class="k">شماره موبایل</div><div class="v mono">${esc(phone)}</div>
+        <div class="k">درآمد کل (تأییدشده)</div><div class="v">${esc(faNum(u.total_income))} <small class="muted">تومان</small></div>
+        <div class="k">موجودی قابل برداشت</div><div class="v">${esc(faNum(u.available_balance))} <small class="muted">تومان</small></div>
+      </div>
+      <div class="row">
+        <button type="button" class="btn b sm" data-user-open="${esc(u.user_id)}">مشاهدهٔ جزئیات کاربر</button>
+        ${u.username ? `<button type="button" class="btn s sm" data-copy="${esc(u.username)}">کپی نام کاربری</button>` : ''}
+        ${u.phone ? `<button type="button" class="btn s sm" data-copy="${esc(u.phone)}">کپی موبایل</button>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+  el.innerHTML = meta + cards;
+}
+function renderUserDetails() {
+  const el = $('usersBody');
+  const sel = state.userSelected;
+  const d = sel?.data || {};
+  const p = d.profile || {};
+  const acc = d.account || {};
+  const terms = d.terms || {};
+  const bal = d.balance || {};
+  const name = String(d.display_name || p.full_name || '').trim() || 'کاربر';
+  const username = d.username || p.username || '';
+  const phoneRaw = acc.phone || p.phone || '';
+  const apps = Array.isArray(d.applications) ? d.applications : [];
+  const payouts = Array.isArray(d.payouts) ? d.payouts : [];
+  const docs = Array.isArray(d.documents) ? d.documents : [];
+  const termsText = terms.accepted
+    ? `پذیرفته شده${terms.version ? ` — نسخه ${faNum(terms.version)}` : ''}${terms.accepted_at ? ` — ${faDateTime(terms.accepted_at)}` : ''}`
+    : 'پذیرفته نشده';
+
+  const appsHtml = apps.length
+    ? apps.map(a => `<div class="camp-box">
+        <div class="title-row">
+          <span>${esc(a.service_name || 'سرویس')}${a.referral_code ? ` · کد معرف ${esc(a.referral_code)}` : ''}</span>
+          ${pill(a.status, STATUS)}
+        </div>
+        <div class="row">
+          <span class="muted">تاریخ ثبت: ${esc(faDate(a.created_at))}</span>
+          ${a.reward != null ? `<span class="muted">پاداش: ${esc(faNum(a.reward))} تومان</span>` : ''}
+        </div>
+        ${a.review_note ? `<div class="muted">یادداشت بررسی: ${esc(a.review_note)}</div>` : ''}
+        <div class="row">
+          <button type="button" class="btn s sm" data-copy="${esc(a.id || '')}">کپی شناسه درخواست</button>
+        </div>
+      </div>`).join('')
+    : '<span class="muted">درخواستی ندارد</span>';
+
+  const payoutsHtml = payouts.length
+    ? payouts.map(po => `<div class="camp-box">
+        <div class="title-row">
+          <span>${esc(faNum(po.amount))} تومان</span>
+          ${pill(po.status, PAYOUT_STATUS)}
+        </div>
+        <div class="row">
+          <span>شماره کارت: <b class="mono">${esc(po.card_number || (po.card_last4 ? `****${po.card_last4}` : '—'))}</b></span>
+          ${po.card_number ? `<button type="button" class="linkbtn" data-copy="${esc(po.card_number)}">کپی کارت</button>` : ''}
+          ${po.account_holder ? `<span>صاحب حساب: ${esc(po.account_holder)}</span>` : ''}
+        </div>
+        <div class="row">
+          <span class="muted">تاریخ ثبت: ${esc(faDate(po.created_at))}</span>
+          ${po.paid_at ? `<span class="muted">· تاریخ پرداخت: ${esc(faDate(po.paid_at))}</span>` : ''}
+          ${po.payment_reference ? `<span class="muted">· پیگیری: <span class="mono">${esc(po.payment_reference)}</span></span>` : ''}
+        </div>
+      </div>`).join('')
+    : '<span class="muted">برداشتی ندارد</span>';
+
+  const docsHtml = docs.length
+    ? `<div class="thumb-grid">${docs.map(doc => {
+        const path = doc.storage_path || '';
+        const url = state.userSigned[path];
+        const nm = docFilename(doc);
+        const image = isImagePath(path);
+        const thumb = image && url
+          ? `<a class="thumb" href="${esc(url)}" target="_blank" rel="noopener"><img src="${esc(url)}" alt="مدرک ${esc(nm)}" loading="lazy"></a>`
+          : url
+            ? `<a class="thumb thumb-err" href="${esc(url)}" target="_blank" rel="noopener">باز کردن فایل</a>`
+            : `<span class="thumb thumb-err">در دسترس نیست</span>`;
+        return `<div class="doc-item">${thumb}
+          <div class="doc-cap"><span class="mono">${esc(nm)}</span><span>${esc(faDate(doc.created_at))}</span></div>
+          <div class="doc-cap"><span class="muted">درخواست: <span class="mono">${esc(String(doc.application_id || '').slice(0, 8) || '—')}</span></span></div>
+        </div>`;
+      }).join('')}</div>`
+    : '<span class="muted">مدرکی آپلود نکرده است</span>';
+
+  el.innerHTML = `<div class="toolbar">
+      <button type="button" class="btn s sm" id="userBack">بازگشت به نتایج</button>
+    </div>
+    <div class="card">
+      <div class="title-row">
+        <span class="svc">${esc(name)}</span>
+        ${userTermsPill(!!terms.accepted)}
+      </div>
+      <div class="sec">
+        <h3>مشخصات کاربر</h3>
+        <div class="kv">
+          <div class="k">نام نمایشی</div><div class="v">${esc(name)}</div>
+          <div class="k">نام کاربری</div><div class="v mono">${esc(username ? `@${username}` : '—')}</div>
+          <div class="k">شماره موبایل</div><div class="v mono">${esc(phoneRaw ? formatPhoneFa(phoneRaw) : '—')}${phoneRaw ? ` <button type="button" class="linkbtn" data-copy="${esc(phoneRaw)}">کپی</button>` : ''}</div>
+          <div class="k">شناسه کاربر</div><div class="v mono">${esc(sel.id)}</div>
+          <div class="k">وضعیت قوانین</div><div class="v">${esc(termsText)}</div>
+          <div class="k">تاریخ ثبت‌نام</div><div class="v">${esc(faDateTime(acc.created_at))}</div>
+        </div>
+      </div>
+      <div class="sec">
+        <h3>موجودی و درآمد</h3>
+        <div class="kv">
+          <div class="k">درآمد کل (تأییدشده)</div><div class="v">${esc(faNum(bal.total_income))} <small class="muted">تومان</small></div>
+          <div class="k">پرداخت‌شده</div><div class="v">${esc(faNum(bal.paid_total))} <small class="muted">تومان</small></div>
+          <div class="k">در انتظار / در حال انجام</div><div class="v">${esc(faNum(bal.pending_total))} <small class="muted">تومان</small></div>
+          <div class="k">موجودی قابل برداشت</div><div class="v">${esc(faNum(bal.available_balance))} <small class="muted">تومان</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="title-row"><span class="svc">درخواست‌ها (${esc(faNum(apps.length))})</span></div>
+      ${appsHtml}
+    </div>
+    <div class="card">
+      <div class="title-row"><span class="svc">برداشت‌ها (${esc(faNum(payouts.length))})</span></div>
+      ${payoutsHtml}
+    </div>
+    <div class="card">
+      <div class="title-row"><span class="svc">مدارک آپلودشده (${esc(faNum(docs.length))})</span></div>
+      ${docsHtml}
+    </div>`;
+}
+async function openUser(id) {
+  const el = $('usersBody');
+  el.innerHTML = LOADING;
+  state.userSigned = {};
+  try {
+    const { data, error } = await sb.rpc('admin_user_details', { p_user: id });
+    if (error) throw error;
+    let detail = data;
+    if (typeof detail === 'string') { try { detail = JSON.parse(detail); } catch { detail = null; } }
+    if (Array.isArray(detail)) detail = detail[0] || null;
+    if (!detail || typeof detail !== 'object') throw new Error('کاربر پیدا نشد');
+    await signUserDocs(detail);
+    state.userSelected = { id, data: detail };
+    renderUsers();
+  } catch (e) {
+    state.userSelected = null;
+    el.innerHTML = `<div class="empty">خطا در بارگذاری کاربر<br><span class="mono">${esc(dbErrorText(e))}</span></div>`;
+  }
+}
+let __userSearchTimer = null;
+$('userSearch').addEventListener('input', (e) => {
+  state.userQuery = e.target.value;
+  clearTimeout(__userSearchTimer);
+  __userSearchTimer = setTimeout(() => { loadUsers(); }, 350);
+});
+$('userSearchBtn').onclick = () => {
+  state.userQuery = $('userSearch').value;
+  loadUsers();
+};
+$('tab-users').addEventListener('click', (e) => {
+  const openBtn = e.target.closest('[data-user-open]');
+  if (openBtn) { openUser(openBtn.dataset.userOpen); return; }
+  if (e.target.closest('#userBack')) {
+    state.userSelected = null;
+    renderUsers();
+  }
+});
+
+(async () => {
+  try {
+    const { data } = await sb.auth.getSession();
+    const user = data.session?.user;
+    if (user && await isAdmin()) await enter();
+  } catch {}
+})();
+</script>
+</body>
+</html>

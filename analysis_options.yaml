@@ -1,0 +1,16 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  errors:
+    # Flutter 3.50 اعلام کرده importهای Material در آینده به بسته material_ui منتقل می‌شوند.
+    # این اپ با API پایدار فعلی Flutter ساخته می‌شود؛ هشدار منسوخ‌شدن import نادیده گرفته می‌شود.
+    deprecated_member_use: ignore
+  exclude:
+    - build/**
+    - android/**
+
+linter:
+  rules:
+    prefer_const_constructors: false
+    prefer_const_literals_to_create_immutables: false
+    prefer_initializing_formals: false
