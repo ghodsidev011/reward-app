@@ -20,10 +20,11 @@ class TermsAcceptScreen extends StatefulWidget {
 
 class _TermsAcceptScreenState extends State<TermsAcceptScreen> {
   bool _saving = false;
+  bool _ageConfirmed = false;
   String? _error;
 
   Future<void> _accept() async {
-    if (_saving) return;
+    if (_saving || !_ageConfirmed) return;
     setState(() {
       _saving = true;
       _error = null;
@@ -102,12 +103,39 @@ class _TermsAcceptScreenState extends State<TermsAcceptScreen> {
                 ),
                 const SizedBox(height: 10),
               ],
+              Material(
+                type: MaterialType.transparency,
+                child: CheckboxListTile(
+                  key: const Key('termsAgeCheck'),
+                  value: _ageConfirmed,
+                  onChanged: _saving
+                      ? null
+                      : (value) => setState(() {
+                          _ageConfirmed = value ?? false;
+                          _error = null;
+                        }),
+                  controlAffinity: ListTileControlAffinity.leading,
+                  contentPadding: EdgeInsets.zero,
+                  dense: true,
+                  activeColor: AppColors.primary,
+                  title: Text(
+                    'تأیید می‌کنم حداقل ۱۸ سالمه و تمام مسئولیت استفاده با خودمه و قوانین را می‌پذیرم.',
+                    style: textTheme.bodySmall?.copyWith(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.ink,
+                      height: 1.7,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 10),
               PrimaryButton(
                 key: const Key('acceptTermsButton'),
                 label: 'می‌پذیرم',
                 icon: Icons.check_circle_outline_rounded,
                 loading: _saving,
-                onPressed: _saving ? null : _accept,
+                onPressed: _saving || !_ageConfirmed ? null : _accept,
               ),
             ],
           ),

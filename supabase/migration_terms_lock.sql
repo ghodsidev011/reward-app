@@ -6,7 +6,7 @@
 -- اجرا کرده‌اید، فقط همین فایل کافی است.
 --
 -- چه چیزی درست می‌کند؟
---   1) accept_terms فقط نسخهٔ جاری قوانین (همین حالا ۱) را قبول می‌کند؛
+--   1) accept_terms فقط نسخهٔ جاری قوانین (همین حالا ۲) را قبول می‌کند؛
 --      قبلاً هر عدد بزرگ‌تر یا مساوی ۱ پذیرفته می‌شد.
 --   2) تریگر jaizek_protect_terms_columns روی profiles جلوی تغییر مستقیم
 --      terms_version و terms_accepted_at از API توسط کاربر را می‌گیرد.
@@ -32,7 +32,7 @@ begin
   if auth.uid() is null then
     raise exception 'not authenticated' using errcode = 'P0001';
   end if;
-  if p_version is null or p_version <> 1 then
+  if p_version is null or p_version <> 2 then
     raise exception 'invalid terms version' using errcode = 'P0001';
   end if;
 

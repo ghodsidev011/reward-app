@@ -57,6 +57,30 @@ void main() {
     expect(find.text('سرویس‌های فعال'), findsNothing);
     expect(repo.profile?.termsVersion, isNull);
 
+    // بدون تیک تأیید سن و مسئولیت، دکمهٔ «می‌پذیرم» کار نمی‌کند.
+    expect(
+      find.text(
+        'تأیید می‌کنم حداقل ۱۸ سالمه و تمام مسئولیت استفاده با خودمه و قوانین را می‌پذیرم.',
+      ),
+      findsOneWidget,
+    );
+    final acceptButton = tester.widget<ElevatedButton>(
+      find.descendant(
+        of: find.byKey(const Key('acceptTermsButton')),
+        matching: find.byType(ElevatedButton),
+      ),
+    );
+    expect(acceptButton.onPressed, isNull);
+    await tester.tap(
+      find.byKey(const Key('acceptTermsButton')),
+      warnIfMissed: false,
+    );
+    await tester.pump();
+    expect(repo.profile?.termsVersion, isNull);
+    expect(find.byKey(const Key('termsAcceptScreen')), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('termsAgeCheck')));
+    await tester.pump();
     await tester.tap(find.byKey(const Key('acceptTermsButton')));
     await tester.pumpAndSettle();
     expect(repo.profile?.termsVersion, kTermsVersion);
@@ -88,6 +112,8 @@ void main() {
 
     expect(repo.profile?.username, 'ehsan_gh');
     expect(find.byKey(const Key('termsAcceptScreen')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('termsAgeCheck')));
+    await tester.pump();
     await tester.tap(find.byKey(const Key('acceptTermsButton')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('navProfileIcon')));
@@ -605,7 +631,7 @@ void main() {
     expect(find.byKey(const Key('offer_c1')), findsOneWidget);
   });
 
-  testWidgets('قوانین: نسخهٔ جدید دوباره پذیرش می‌خواهد و دکمه تا تأیید کار می‌کند', (
+  testWidgets('قوانین: نسخهٔ جدید دوباره پذیرش می‌خواهد و بدون تیک جلو نمی‌رود', (
     tester,
   ) async {
     usePhoneSurface(tester);
@@ -614,14 +640,37 @@ void main() {
       profile: const ProfileInfo(
         id: 'u-test-1',
         fullName: 'احسان',
-        termsVersion: 0,
+        termsVersion: 1,
       ),
     );
     addTearDown(repo.dispose);
     await tester.pumpWidget(buildTestApp(repo));
     await tester.pumpAndSettle();
 
+    // کاربر قدیمی با پذیرش نسخهٔ ۱ باید دوباره صفحهٔ قوانین را ببیند.
+    expect(kTermsVersion, greaterThan(1));
     expect(find.byKey(const Key('termsAcceptScreen')), findsOneWidget);
+    expect(
+      find.text(
+        'تأیید می‌کنم حداقل ۱۸ سالمه و تمام مسئولیت استفاده با خودمه و قوانین را می‌پذیرم.',
+      ),
+      findsOneWidget,
+    );
+    final acceptButton = tester.widget<ElevatedButton>(
+      find.descendant(
+        of: find.byKey(const Key('acceptTermsButton')),
+        matching: find.byType(ElevatedButton),
+      ),
+    );
+    expect(acceptButton.onPressed, isNull);
+    await tester.tap(
+      find.byKey(const Key('acceptTermsButton')),
+      warnIfMissed: false,
+    );
+    await tester.pump();
+    expect(repo.profile?.termsVersion, 1);
+    expect(find.byKey(const Key('termsAcceptScreen')), findsOneWidget);
+
     await tester.scrollUntilVisible(
       find.byKey(const Key('rulesEmailButton')),
       300,
@@ -630,6 +679,8 @@ void main() {
     expect(find.textContaining('rooyaa.studio@gmail.com'), findsWidgets);
     expect(find.byKey(const Key('rulesEmailButton')), findsOneWidget);
 
+    await tester.tap(find.byKey(const Key('termsAgeCheck')));
+    await tester.pump();
     await tester.tap(find.byKey(const Key('acceptTermsButton')));
     await tester.pumpAndSettle();
     expect(repo.profile?.termsVersion, kTermsVersion);
@@ -715,6 +766,26 @@ void main() {
     expect(
       friendlyError(Exception('too_many_documents')),
       'حداکثر ۳ عکس برای هر درخواست مجاز است.',
+    );
+  });
+
+  test('قوانین: بند مسئولیت و شرط سن ۱۸ سال در نسخهٔ جدید هست', () {
+    final all = kTermsSections.expand((s) => s.items).toList();
+    expect(kTermsVersion, 2);
+    expect(
+      all,
+      contains(
+        'با ورود و ثبت‌نام در جایزک، این شرایط را می‌پذیرم و تمام مسئولیت استفاده از حساب و گوشی با خودم است.',
+      ),
+    );
+    expect(
+      all.any(
+        (item) =>
+            item.contains('حداقل ۱۸ سال') &&
+            item.contains('شمارهٔ دیگری') &&
+            item.contains('پاداش لغو و حساب مسدود می‌شود'),
+      ),
+      isTrue,
     );
   });
 

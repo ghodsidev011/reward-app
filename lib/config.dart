@@ -30,7 +30,7 @@ class AppConfig {
   static const int otpLength = 6;
 
   /// نسخهٔ نمایشی اپ (versionName) برای مقایسه با min_version سرور.
-  static const String appVersion = '1.1.5';
+  static const String appVersion = '1.1.6';
 
   /// پیام‌های پیش‌فرض وقتی پیام سرور خالی است.
   static const String defaultLockMessage =

@@ -97,7 +97,7 @@ REAL_OTP_PHASE=verify REAL_OTP_CODE=...... flutter test test/real_otp_test.dart
 - سیاست‌های RLS سخت‌گیرانه (restrictive) برای `profiles`، `applications`، `documents`، `payouts`، `admin_users`، `services` و `campaigns`؛ نوشتن سرویس/کمپین فقط برای ادمین و تغییر مستقیم درخواست/برداشت/مدارک برای کاربر عادی ممنوع
 - `REVOKE` اجرای RPCهای ادمین از `public` و `anon` و نگه داشتن آن فقط برای `authenticated` (خود RPCها هم ادمین بودن را چک می‌کنند)
 
-**قدم ۳ — اگر قدم ۲ را قبلاً در دیتابیس اجرا کرده‌ای، فایل `supabase/migration_terms_lock.sql` را کامل اجرا کن.** این فایل فقط بخش قوانین را به‌روز می‌کند: `accept_terms` را سخت‌گیر می‌کند (فقط نسخهٔ ۱) و تریگر `jaizek_protect_terms_columns` را روی `profiles` می‌سازد. اجرای دوباره‌اش بی‌خطر است.
+**قدم ۳ — اگر قدم ۲ را قبلاً در دیتابیس اجرا کرده‌ای، فایل `supabase/migration_terms_lock.sql` را کامل اجرا کن.** این فایل فقط بخش قوانین را به‌روز می‌کند: `accept_terms` را سخت‌گیر می‌کند (فقط نسخهٔ جاری قوانین، الان ۲) و تریگر `jaizek_protect_terms_columns` را روی `profiles` می‌سازد. اجرای دوباره‌اش بی‌خطر است.
 
 نکته: این فایل‌ها را کامل و یک‌جا اجرا کن؛ اگر پیام `already exists` گرفتی یعنی قبلاً ساخته شده و مشکلی نیست. اگر می‌خواهی فقط تکه‌تکه اجرا کنی، ترتیب مهم است: اول `admin_users` و `jaizek_is_admin()` (از `admin_panel.sql`)، بعد مابقی.
 
@@ -202,13 +202,12 @@ where id = 1;
 update public.app_config set locked = false where id = 1;
 ```
 
-**آپدیت اجباری نسخه‌های قدیمی** — مثلاً نسخه‌های کمتر از 1.1.5:
-
+**آپدیت اجباری نسخه‌های قدیمی** — مثلاً نسخه‌های کمتر از 1.1.6:
 ```sql
 update public.app_config
-set min_version = '1.1.5',
+set min_version = '1.1.6',
     update_message = 'برای ادامه، نسخهٔ جدید جایزک را نصب کن.',
-    download_url = 'https://github.com/ghodsidev011/reward-app/releases/download/v1.1.5/app-release.apk'
+    download_url = 'https://github.com/ghodsidev011/reward-app/releases/download/v1.1.6/app-release.apk'
 where id = 1;
 
 -- خاموش کردن آپدیت اجباری:

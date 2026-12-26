@@ -1,7 +1,7 @@
 name: jaizek
 description: "جایزک؛ اپ پاداش نقدی برای ثبت‌نام با کد معرف"
 publish_to: 'none'
-version: 1.1.5+7
+version: 1.1.6+8
 
 environment:
   sdk: ^3.14.3
