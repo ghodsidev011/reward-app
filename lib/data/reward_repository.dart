@@ -209,10 +209,12 @@ class SupabaseRewardRepository implements RewardRepository {
     final services = (serviceRows as List)
         .whereType<Map<String, dynamic>>()
         .map(ServiceInfo.fromMap)
+        .where((service) => service.deletedAt == null)
         .toList();
     final campaigns = (campaignRows as List)
         .whereType<Map<String, dynamic>>()
         .map(CampaignInfo.fromMap)
+        .where((campaign) => campaign.deletedAt == null)
         .toList();
     // سقف درخواست‌های تأییدشده هر کمپین؛ اگر migration هنوز اجرا نشده باشد،
     // کمپین بدون محدودیت در نظر گرفته می‌شود.

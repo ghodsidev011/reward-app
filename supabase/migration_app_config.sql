@@ -16,11 +16,11 @@
 --   باز کردن اپ:
 --     update public.app_config set locked = false where id = 1;
 --
---   آپدیت اجباری نسخه‌های قدیمی‌تر از 1.1.4:
+--   آپدیت اجباری نسخه‌های قدیمی‌تر از 1.1.5:
 --     update public.app_config
---     set min_version = '1.1.4',
+--     set min_version = '1.1.5',
 --         update_message = 'برای ادامه، نسخهٔ جدید جایزک را نصب کن.',
---         download_url = 'https://github.com/ghodsidev011/reward-app/releases/download/v1.1.4/app-release.apk'
+--         download_url = 'https://github.com/ghodsidev011/reward-app/releases/download/v1.1.5/app-release.apk'
 --     where id = 1;
 --
 --   خاموش کردن آپدیت اجباری (min_version خالی):

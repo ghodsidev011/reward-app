@@ -67,6 +67,7 @@ class ServiceInfo {
     this.description,
     this.isActive = true,
     this.createdAt,
+    this.deletedAt,
   });
 
   final String id;
@@ -75,12 +76,16 @@ class ServiceInfo {
   final bool isActive;
   final DateTime? createdAt;
 
+  /// زمان حذف/بایگانی امن سرویس توسط ادمین؛ سرویس حذف‌شده در اپ نمایش داده نمی‌شود.
+  final DateTime? deletedAt;
+
   factory ServiceInfo.fromMap(Map<String, dynamic> map) => ServiceInfo(
     id: map['id'].toString(),
     name: (map['name'] ?? 'سرویس').toString(),
     description: _asString(map['description']),
     isActive: map['is_active'] != false,
     createdAt: _asDate(map['created_at']),
+    deletedAt: _asDate(map['deleted_at']),
   );
 }
 
@@ -100,6 +105,7 @@ class CampaignInfo {
     this.maxApproved,
     this.approvedCount = 0,
     this.isFull = false,
+    this.deletedAt,
   });
 
   final String id;
@@ -113,6 +119,9 @@ class CampaignInfo {
   final DateTime? endsAt;
   final bool isActive;
   final DateTime? createdAt;
+
+  /// زمان حذف/بایگانی امن کمپین توسط ادمین.
+  final DateTime? deletedAt;
 
   /// سقف تعداد درخواست‌های تأییدشده. null یا ۰ یعنی بدون محدودیت.
   final int? maxApproved;
@@ -143,6 +152,7 @@ class CampaignInfo {
     maxApproved: replaceMaxApproved ? maxApproved : (maxApproved ?? this.maxApproved),
     approvedCount: approvedCount ?? this.approvedCount,
     isFull: isFull ?? this.isFull,
+    deletedAt: deletedAt,
   );
 
   bool isLiveAt(DateTime now) {
@@ -167,6 +177,7 @@ class CampaignInfo {
     maxApproved: map['max_approved'] == null
         ? null
         : _asInt(map['max_approved']),
+    deletedAt: _asDate(map['deleted_at']),
   );
 }
 

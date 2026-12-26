@@ -266,7 +266,7 @@ const FIELD_LABELS = {
   storage_path: 'مسیر فایل', sha256: 'هش فایل', mime: 'نوع فایل', mime_type: 'نوع فایل', file_name: 'نام فایل',
   size: 'حجم فایل', file_size: 'حجم فایل', phone_confirmed_at: 'تاریخ تایید موبایل', last_sign_in_at: 'آخرین ورود',
   user_reward: 'پاداش کاربر', referral_link: 'لینک ثبت‌نام', conditions: 'شرایط', proof_instructions: 'راهنمای مدرک',
-  is_active: 'فعال', description: 'توضیح', service_name: 'نام سرویس', service_id: 'شناسه سرویس'
+  is_active: 'فعال', description: 'توضیح', service_name: 'نام سرویس', service_id: 'شناسه سرویس', deleted_at: 'تاریخ حذف'
 };
 const FIELD_ORDER = [
   'full_name', 'phone', 'mobile', 'email', 'national_id', 'national_code', 'melli_code',
@@ -1215,8 +1215,8 @@ async function loadServices() {
     if (sres.error) throw sres.error;
     const cres = await sb.from('campaigns').select('*').order('created_at');
     if (cres.error) throw cres.error;
-    state.services = sres.data || [];
-    state.campaigns = cres.data || [];
+    state.services = (sres.data || []).filter(s => !s.deleted_at);
+    state.campaigns = (cres.data || []).filter(c => !c.deleted_at);
     state.capacities = {};
     state.capsReady = true;
 
@@ -1294,9 +1294,25 @@ $('tab-services').addEventListener('click', async (e) => {
     if (act === 'svc-del') {
       const s = findService(id);
       if (!s) return;
-      if (!confirm(`سرویس «${s.name}» حذف شود؟ این کار برگشت‌پذیر نیست.`)) return;
-      const { error } = await sb.from('services').delete().eq('id', id);
-      if (error) { toast('خطا: ' + dbErrorText(error) + ' (اگر کمپین یا درخواستی دارد، به جای حذف غیرفعالش کن)'); return; }
+      const svcCamps = state.campaigns.filter(c => String(c.service_id) === String(id));
+      const msg = `سرویس «${s.name}» حذف شود؟\n\nسرویس و کمپین‌هایش از پنل و اپ مخفی می‌شوند. درخواست‌ها و مدارک ثبت‌شدهٔ کاربران دست‌نخورده می‌مانند.`;
+      if (!confirm(msg)) return;
+      const { error } = await sb.rpc('admin_delete_service', { p_service_id: id });
+      if (error) {
+        if (isMissingFunction(error)) {
+          const dis = await sb.from('services').update({ is_active: false }).eq('id', id);
+          if (dis.error) { toast('خطا: ' + dbErrorText(dis.error)); return; }
+          if (svcCamps.length) {
+            const disC = await sb.from('campaigns').update({ is_active: false }).in('id', svcCamps.map(c => c.id));
+            if (disC.error) { toast('خطا: ' + dbErrorText(disC.error)); return; }
+          }
+          toast('سرویس غیرفعال شد؛ برای حذف کامل فایل supabase/migration_service_delete.sql را در Supabase اجرا کن.');
+          await loadServices();
+          return;
+        }
+        toast('خطا: ' + dbErrorText(error));
+        return;
+      }
       toast('سرویس حذف شد');
       await loadServices();
       return;
@@ -1344,9 +1360,19 @@ $('tab-services').addEventListener('click', async (e) => {
     if (act === 'camp-del') {
       const c = findCampaign(id);
       if (!c) return;
-      if (!confirm(`کمپین با کد «${c.referral_code}» حذف شود؟ این کار برگشت‌پذیر نیست.`)) return;
-      const { error } = await sb.from('campaigns').delete().eq('id', id);
-      if (error) { toast('خطا: ' + dbErrorText(error) + ' (اگر درخواستی دارد، به جای حذف غیرفعالش کن)'); return; }
+      if (!confirm(`کمپین با کد «${c.referral_code}» حذف شود؟\n\nکمپین از پنل و اپ مخفی می‌شود و درخواست‌ها و مدارک ثبت‌شدهٔ کاربران دست‌نخورده می‌مانند.`)) return;
+      const { error } = await sb.rpc('admin_delete_campaign', { p_campaign_id: id });
+      if (error) {
+        if (isMissingFunction(error)) {
+          const dis = await sb.from('campaigns').update({ is_active: false }).eq('id', id);
+          if (dis.error) { toast('خطا: ' + dbErrorText(dis.error)); return; }
+          toast('کمپین غیرفعال شد؛ برای حذف کامل فایل supabase/migration_service_delete.sql را در Supabase اجرا کن.');
+          await loadServices();
+          return;
+        }
+        toast('خطا: ' + dbErrorText(error));
+        return;
+      }
       toast('کمپین حذف شد');
       await loadServices();
       return;

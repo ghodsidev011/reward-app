@@ -6,7 +6,7 @@ class AppConfig {
 
   static const String supabaseUrl = String.fromEnvironment(
     'SUPABASE_URL',
-    defaultValue: 'https://rooyaa.ir/sb',
+    defaultValue: 'https://yusqzyavmteuzrnqmbhl.supabase.co',
   );
 
   static const String supabasePublishableKey = String.fromEnvironment(
@@ -30,7 +30,7 @@ class AppConfig {
   static const int otpLength = 6;
 
   /// نسخهٔ نمایشی اپ (versionName) برای مقایسه با min_version سرور.
-  static const String appVersion = '1.1.4';
+  static const String appVersion = '1.1.5';
 
   /// پیام‌های پیش‌فرض وقتی پیام سرور خالی است.
   static const String defaultLockMessage =
