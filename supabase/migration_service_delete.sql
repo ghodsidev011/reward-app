@@ -72,13 +72,57 @@ revoke all on function public.admin_delete_campaign(uuid) from public;
 revoke all on function public.admin_delete_campaign(uuid) from anon;
 grant execute on function public.admin_delete_campaign(uuid) to authenticated;
 
--- سیاست‌های SELECT: سرویس/کمپین بایگانی‌شده برای کاربر عادی دیده نمی‌شود.
+-- اگر نسخهٔ قدیمی پنل مستقیماً DELETE بزند، به‌جای خطای کلید خارجی، ردیف بایگانی می‌شود.
+create or replace function public.jaizek_soft_delete_service_row()
+returns trigger
+language plpgsql
+security definer
+set search_path to 'public', 'pg_temp'
+as $$
+begin
+  update public.services set is_active = false, deleted_at = coalesce(deleted_at, now()) where id = old.id;
+  update public.campaigns set is_active = false, deleted_at = coalesce(deleted_at, now()) where service_id = old.id;
+  return null;
+end;
+$$;
+
+drop trigger if exists jaizek_soft_delete_service on public.services;
+create trigger jaizek_soft_delete_service
+before delete on public.services for each row execute function public.jaizek_soft_delete_service_row();
+
+create or replace function public.jaizek_soft_delete_campaign_row()
+returns trigger
+language plpgsql
+security definer
+set search_path to 'public', 'pg_temp'
+as $$
+begin
+  update public.campaigns set is_active = false, deleted_at = coalesce(deleted_at, now()) where id = old.id;
+  return null;
+end;
+$$;
+
+drop trigger if exists jaizek_soft_delete_campaign on public.campaigns;
+create trigger jaizek_soft_delete_campaign
+before delete on public.campaigns for each row execute function public.jaizek_soft_delete_campaign_row();
+
+-- سیاست‌های SELECT: موارد بایگانی‌شده حتی برای ادمین در فهرست‌های عادی دیده نمی‌شوند.
 drop policy if exists "services_select" on public.services;
 create policy "services_select"
 on public.services for select to authenticated
-using ((is_active and deleted_at is null) or is_admin());
+using (deleted_at is null and (is_active or is_admin()));
 
 drop policy if exists "campaigns_select" on public.campaigns;
 create policy "campaigns_select"
 on public.campaigns for select to authenticated
-using ((is_active and deleted_at is null) or is_admin());
+using (deleted_at is null and (is_active or is_admin()));
+
+drop policy if exists "jaizek_hide_deleted_services" on public.services;
+create policy "jaizek_hide_deleted_services"
+on public.services as restrictive for select to authenticated
+using (deleted_at is null);
+
+drop policy if exists "jaizek_hide_deleted_campaigns" on public.campaigns;
+create policy "jaizek_hide_deleted_campaigns"
+on public.campaigns as restrictive for select to authenticated
+using (deleted_at is null);
